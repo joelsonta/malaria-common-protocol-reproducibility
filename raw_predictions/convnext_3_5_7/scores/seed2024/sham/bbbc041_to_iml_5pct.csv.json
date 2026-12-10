@@ -1,0 +1,38 @@
+{
+  "seed": 2024,
+  "source": "bbbc041",
+  "target": "iml",
+  "budget_pct": 5,
+  "arm": "sham",
+  "n_val": 7519,
+  "n_test": 7809,
+  "checkpoint_sha256": "cc35a0718aa3eff72139a07a60531757483ddae5357bfee8a3ee78f8fe6a96b2",
+  "source_threshold": 0.5198768377304077,
+  "source_validation_id": "seed2024/bbbc041/val",
+  "source_validation_ids_sha256": "3ba224c67f56d00d66cb946668b20493e5a178d1197bd0b3bb661820a1e8554e",
+  "source_validation_split_sha256": "b8d2c0cf4342f8ae770c1fe4025d6202bd5aa4db6f0eeb0a9680f68b296308c4",
+  "source_validation_prediction_sha256": "0ce648027e1b5247bf2ee03992f84cb9315a498bb05a5ae1c3afed81f537c992",
+  "target_split_sha256": "d6a408d4d560c2e679c36ec95515480b9eb13a0c9e15acea401df87f27961eef",
+  "preprocessing": {
+    "RGB": true,
+    "resize": [
+      224,
+      224
+    ],
+    "normalize_mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "normalize_std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "tta_views": 11,
+  "tta_aggregation": "mean softmax[:,1]",
+  "cudnn_benchmark": true,
+  "protocol_sha256": "d007cc0bcdb7ce06127dd34cd84c85b4194d47deab198c11445aae52607d6c3d",
+  "code_sha256": "af18621f4c988ec5bc7ebfbc2a27e279ff94f70b33f44958874f951e2822c412"
+}

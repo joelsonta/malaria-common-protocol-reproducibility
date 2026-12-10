@@ -14,6 +14,10 @@ than image identifiers; corrected NIH scores have image IDs. Source images and
 checkpoints are excluded. Checkpoint hashes in the existing audits identify
 the models used.
 
+Native per-image ConvNeXt transfer CSV.GZ files and supervised 100% NPZ files
+are included under `raw_predictions/`. No prediction file was converted or
+overwritten.
+
 To verify this release, clone with submodules and run
 `python3 scripts/verify_bundle.py`. To rebuild current figures and tables, run
 the command in `README.md`. A Zenodo DOI has not yet been assigned.

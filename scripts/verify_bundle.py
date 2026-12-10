@@ -31,6 +31,15 @@ def main() -> None:
     ).strip()
     if commit != RELEASE_COMMIT:
         raise RuntimeError(f"Original release commit mismatch: {commit}")
+    expected = {
+        "convnext_1_10/scores": ("*.csv.gz", 240),
+        "convnext_3_5_7/scores": ("*.csv.gz", 360),
+        "supervised_100": ("*.npz", 200),
+    }
+    for folder, (pattern, count) in expected.items():
+        actual = len(list((ROOT / "raw_predictions" / folder).rglob(pattern)))
+        if actual != count:
+            raise RuntimeError(f"{folder}: expected {count} {pattern}, found {actual}")
     subprocess.run(
         [sys.executable, str(RELEASE / "scripts" / "verify_release.py")],
         check=True,

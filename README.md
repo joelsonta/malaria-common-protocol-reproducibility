@@ -35,6 +35,7 @@ historical and excluded from these estimates. See
 | `fullbudget_100pct_preparation_2026-12-03/`, `fullbudget_100pct_crossdomain_2026-12-10/` | 100% supervised reference and evaluation code |
 | `resnet18_traceable_1_10_2026-12-10/` | ResNet per-image transfer reevaluation and audit code |
 | `results/article_snapshot/` | Existing lightweight figures, tables, detailed scores and audits |
+| `raw_predictions/` | Archived per-image ConvNeXt transfer outputs and 100% supervised NPZ files |
 | `inputs/` | Portable input CSVs and configuration for regenerating the figures and tables |
 | `environment/` | Original requirements and observed Python package versions |
 
@@ -43,6 +44,13 @@ contracts. Run them from a complete study workspace containing the image
 patches and the checkpoints; this repository alone does not include either.
 The `results/article_snapshot/` directory is a frozen export of existing
 results and is not silently replaced.
+
+`raw_predictions/convnext_1_10/` contains 240 original `.csv.gz` prediction
+files with sidecar metadata; `raw_predictions/convnext_3_5_7/` contains 360.
+ConvNeXt used compressed CSV rather than NPZ for these transfers, so the
+native files are preserved. `raw_predictions/supervised_100/` contains the
+existing ConvNeXt and ResNet 100% NPZ files. ResNet 1/10% per-image NPZ files
+are not included in this snapshot.
 
 ## Verify the code and data splits
 

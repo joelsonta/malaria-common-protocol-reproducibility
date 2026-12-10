@@ -1,0 +1,38 @@
+{
+  "seed": 123,
+  "source": "plasmocount",
+  "target": "nih",
+  "budget_pct": 10,
+  "arm": "sham",
+  "n_val": 5367,
+  "n_test": 5847,
+  "checkpoint_sha256": "05d68c85d2e675a0e0100d229c380b81906fada77f5f3926fb0eff4c27a04e40",
+  "source_threshold": 0.7568573951721191,
+  "source_validation_id": "seed123/plasmocount/val",
+  "source_validation_ids_sha256": "8fe9a666ccbd0fbdb2f9709b2db15b1feeb247ab3860e3e210020f1f48c81047",
+  "source_validation_split_sha256": "a2b01cc8eb159c461859914847916dec64b494984473b2a8ec791860f3485a8d",
+  "source_validation_prediction_sha256": "cda9b637d4ef8f276568d39d8f04d8626c27fa1410b7b2a7f311612c413ca02f",
+  "target_split_sha256": "d02f1a3e4b41a2ca5d7331980f17c8feb4a776f59f712876a211faa85797f015",
+  "preprocessing": {
+    "RGB": true,
+    "resize": [
+      224,
+      224
+    ],
+    "normalize_mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "normalize_std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "tta_views": 11,
+  "tta_aggregation": "mean softmax[:,1]",
+  "cudnn_benchmark": false,
+  "protocol_sha256": "ff3d9b0c2c1d4ea2f735bea3252a0d2bb14dd289e08ff29675429457c2d73c34",
+  "code_sha256": "b760ba330fc73234ef8a901822e64078f9106aa751bc60de01616de9e3e0bcbe"
+}
