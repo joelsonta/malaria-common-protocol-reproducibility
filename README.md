@@ -6,8 +6,7 @@ v1.0.0 publication release, which is pinned as a Git submodule.
 
 **Status:** This repository contains the current consolidated common-protocol
 snapshot. The original FP16/early-stopping results in the submodule are
-historical and excluded from these estimates. The new ResNet per-image
-transfer audit is still in progress and is not part of this release; see
+historical and excluded from these estimates. See
 [`REPRODUCIBILITY_STATUS.md`](REPRODUCIBILITY_STATUS.md).
 
 ## Study contract
@@ -43,8 +42,7 @@ The source scripts retain their original directory names and relative path
 contracts. Run them from a complete study workspace containing the image
 patches and the checkpoints; this repository alone does not include either.
 The `results/article_snapshot/` directory is a frozen export of existing
-results. The ongoing ResNet per-image transfer audit will be added only after
-completion and review; this snapshot is not silently replaced.
+results and is not silently replaced.
 
 ## Verify the code and data splits
 
