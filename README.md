@@ -66,6 +66,12 @@ cd malaria-common-protocol-reproducibility
 python3 scripts/verify_bundle.py
 ```
 
+To rebuild the ResNet transfer CSV inputs from the archived 240 NPZ files:
+
+```bash
+python3 scripts/build_resnet_transfer_inputs.py
+```
+
 To rebuild the current figures and tables from the bundled detailed CSVs:
 
 ```bash
