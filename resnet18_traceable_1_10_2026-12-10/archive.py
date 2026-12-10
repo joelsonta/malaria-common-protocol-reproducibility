@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Archive the completed ResNet reevaluation and its audit without changing inputs."""
+"""Archive new ResNet predictions and metadata; no legacy-score comparison."""
 from __future__ import annotations
 
 import hashlib
@@ -22,8 +22,7 @@ def main() -> None:
     scores = sorted((OUT / 'scores').rglob('*.npz'))
     if len(scores) != 240:
         raise ValueError(f'Expected 240 scores, found {len(scores)}')
-    required = [OUT / 'checkpoint_manifest.csv', OUT / 'old_vs_new.csv',
-                OUT / 'new_metrics.csv', OUT / 'comparison_report.json',
+    required = [OUT / 'checkpoint_manifest.csv', OUT / 'new_metrics.csv',
                 OUT / 'SHA256SUMS', HERE / 'crossdomain.py', HERE / 'compare.py',
                 HERE / 'archive.py',
                 HERE / 'run_external.sh', HERE / 'FROZEN_SHA256.txt', HERE / 'README.md']

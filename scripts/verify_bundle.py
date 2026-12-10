@@ -47,6 +47,15 @@ def main() -> None:
         actual = len(list((resnet / "scores").rglob("*.npz")))
         if actual != 240:
             raise RuntimeError(f"ResNet traceable scores: expected 240, found {actual}")
+    resnet_manifest = ROOT / "raw_predictions" / "resnet18_1_10_false" / "SHA256SUMS"
+    for line in resnet_manifest.read_text().splitlines():
+        digest, rel = line.split("  ", 1)
+        file = resnet_manifest.parent / rel
+        if not file.is_file():
+            raise RuntimeError(f"Missing internal ResNet artifact: {rel}")
+        with file.open("rb") as stream:
+            if hashlib.file_digest(stream, "sha256").hexdigest() != digest:
+                raise RuntimeError(f"ResNet internal SHA-256 mismatch: {rel}")
     subprocess.run(
         [sys.executable, str(RELEASE / "scripts" / "verify_release.py")],
         check=True,

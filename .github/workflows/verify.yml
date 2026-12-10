@@ -13,9 +13,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Verify hashes and original release
+      - name: Verify bundle and manifests
         run: python3 scripts/verify_bundle.py
       - name: Install analysis dependencies
         run: python3 -m pip install -r environment/requirements-analysis.txt
-      - name: Regenerate figures and tables from included CSVs
+      - name: Rebuild ResNet CSV inputs from published NPZ and compare
+        run: |
+          python3 scripts/build_resnet_transfer_inputs.py --output-dir /tmp/resnet-inputs
+          cmp inputs/resnet18_transfer.csv /tmp/resnet-inputs/resnet18_transfer.csv
+          cmp inputs/resnet18_transfer_metadata.csv /tmp/resnet-inputs/resnet18_transfer_metadata.csv
+      - name: Regenerate figures and tables
         run: python3 build_fixmatch_paper.py --config inputs/inputs.json --output reproduced_article
