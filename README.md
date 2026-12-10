@@ -9,6 +9,12 @@ snapshot. The original FP16/early-stopping results in the submodule are
 historical and excluded from these estimates. See
 [`REPRODUCIBILITY_STATUS.md`](REPRODUCIBILITY_STATUS.md).
 
+Some older statistical exports are preserved for provenance. In particular,
+`architecture_global_comparison.csv` is **historical**; see
+[`HISTORICAL_RESULTS.md`](HISTORICAL_RESULTS.md). The planned architecture
+comparison uses Holm across four AUC/AP tests; an AUC-only two-test correction
+is exploratory.
+
 ## Study contract
 
 - Four datasets: IML, NIH, BBBC041 and PlasmoCount; five seeds: 7, 42, 123,
