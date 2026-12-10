@@ -40,6 +40,11 @@ def main() -> None:
         actual = len(list((ROOT / "raw_predictions" / folder).rglob(pattern)))
         if actual != count:
             raise RuntimeError(f"{folder}: expected {count} {pattern}, found {actual}")
+    resnet = ROOT / "raw_predictions" / "resnet18_1_10_traceable"
+    if resnet.exists():
+        actual = len(list((resnet / "scores").rglob("*.npz")))
+        if actual != 240:
+            raise RuntimeError(f"ResNet traceable scores: expected 240, found {actual}")
     subprocess.run(
         [sys.executable, str(RELEASE / "scripts" / "verify_release.py")],
         check=True,
