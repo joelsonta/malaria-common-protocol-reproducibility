@@ -25,8 +25,11 @@ two ROC-AUC p-values is **exploratory** and must not be used for the planned
 familywise claim. The five within-architecture tests form a separate family
 for each architecture. See `protocol/PROTOCOL_2026-11-28.md`.
 
-The old `architecture_global_comparison.csv` is historical; see
-`HISTORICAL_RESULTS.md`. The current article snapshot is retained unchanged.
+The new ResNet 1% and 10% transfer predictions and recomputed statistics are
+included under `raw_predictions/resnet18_1_10_false/` and
+`results/reanalysis_false_only/`. They use `cudnn.benchmark=False`, matching
+ConvNeXt. Earlier ResNet transfer statistics are excluded from the current
+results.
 
 To verify this release, clone with submodules and run
 `python3 scripts/verify_bundle.py`. To rebuild current figures and tables, run

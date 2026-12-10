@@ -41,6 +41,8 @@ def main() -> None:
         if actual != count:
             raise RuntimeError(f"{folder}: expected {count} {pattern}, found {actual}")
     resnet = ROOT / "raw_predictions" / "resnet18_1_10_traceable"
+    if not resnet.exists():
+        resnet = ROOT / "raw_predictions" / "resnet18_1_10_false"
     if resnet.exists():
         actual = len(list((resnet / "scores").rglob("*.npz")))
         if actual != 240:

@@ -9,11 +9,11 @@ snapshot. The original FP16/early-stopping results in the submodule are
 historical and excluded from these estimates. See
 [`REPRODUCIBILITY_STATUS.md`](REPRODUCIBILITY_STATUS.md).
 
-Some older statistical exports are preserved for provenance. In particular,
-`architecture_global_comparison.csv` is **historical**; see
-[`HISTORICAL_RESULTS.md`](HISTORICAL_RESULTS.md). The planned architecture
-comparison uses Holm across four AUC/AP tests; an AUC-only two-test correction
-is exploratory.
+The current ResNet transfer outputs and recomputed statistics use the new
+predictions evaluated with `cudnn.benchmark=False`, matching ConvNeXt. Previous
+ResNet statistical exports are excluded. The planned architecture comparison
+uses Holm across four AUC/AP tests; an AUC-only two-test correction is
+exploratory.
 
 ## Study contract
 
@@ -41,7 +41,8 @@ is exploratory.
 | `fullbudget_100pct_preparation_2026-12-03/`, `fullbudget_100pct_crossdomain_2026-12-10/` | 100% supervised reference and evaluation code |
 | `resnet18_traceable_1_10_2026-12-10/` | ResNet per-image transfer reevaluation and audit code |
 | `results/article_snapshot/` | Existing lightweight figures, tables, detailed scores and audits |
-| `raw_predictions/` | Archived per-image ConvNeXt transfer outputs and 100% supervised NPZ files |
+| `raw_predictions/` | Per-image ConvNeXt, new ResNet and supervised 100% predictions |
+| `results/reanalysis_false_only/` | Recomputed seed-level effects and Holm tests |
 | `inputs/` | Portable input CSVs and configuration for regenerating the figures and tables |
 | `environment/` | Original requirements and observed Python package versions |
 
@@ -55,8 +56,9 @@ results and is not silently replaced.
 files with sidecar metadata; `raw_predictions/convnext_3_5_7/` contains 360.
 ConvNeXt used compressed CSV rather than NPZ for these transfers, so the
 native files are preserved. `raw_predictions/supervised_100/` contains the
-existing ConvNeXt and ResNet 100% NPZ files. ResNet 1/10% per-image NPZ files
-are not included in this snapshot.
+existing ConvNeXt and ResNet 100% NPZ files. The 240 new ResNet 1/10% NPZ files
+and checkpoint metadata are in `raw_predictions/resnet18_1_10_false/`. The
+statistics there use five seeds and equal weighting over the 12 directions.
 
 ## Verify the code and data splits
 
