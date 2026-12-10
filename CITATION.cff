@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite this software release and the associated manuscript when available."
+type: software
+title: "Common-protocol reproducibility package for FixMatch malaria-cell classification"
+version: 1.0.0
+date-released: 2026-12-10
+authors:
+  - family-names: Sonta
+    given-names: Joel Claude Longti
+  - family-names: Xu
+    given-names: Yihan
+license: MIT
+repository-code: "https://github.com/joelsonta/malaria-common-protocol-reproducibility"
+url: "https://github.com/joelsonta/malaria-common-protocol-reproducibility"

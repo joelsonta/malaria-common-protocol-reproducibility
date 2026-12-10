@@ -4,6 +4,12 @@ This repository records the new ResNet-18 and ConvNeXt-Tiny experiments under
 the frozen BF16 common protocol. It is separate from the original ConvNeXt
 v1.0.0 publication release, which is pinned as a Git submodule.
 
+**Status:** This repository contains the current consolidated common-protocol
+snapshot. The original FP16/early-stopping results in the submodule are
+historical and excluded from these estimates. The new ResNet per-image
+transfer audit is still in progress and is not part of this release; see
+[`REPRODUCIBILITY_STATUS.md`](REPRODUCIBILITY_STATUS.md).
+
 ## Study contract
 
 - Four datasets: IML, NIH, BBBC041 and PlasmoCount; five seeds: 7, 42, 123,

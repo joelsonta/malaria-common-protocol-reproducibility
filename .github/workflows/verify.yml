@@ -1,0 +1,21 @@
+name: Verify reproducibility bundle
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify hashes and original release
+        run: python3 scripts/verify_bundle.py
+      - name: Install analysis dependencies
+        run: python3 -m pip install -r environment/requirements-analysis.txt
+      - name: Regenerate figures and tables from included CSVs
+        run: python3 build_fixmatch_paper.py --config inputs/inputs.json --output reproduced_article
