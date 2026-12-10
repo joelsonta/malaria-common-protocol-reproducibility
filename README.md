@@ -24,6 +24,7 @@ v1.0.0 publication release, which is pinned as a Git submodule.
 | `malaria_ssl_budget_matched_reproducibility-v1.0.0/` | Original release, pinned by Git submodule |
 | `protocol/` | Dated common protocol and test families |
 | `resnet18_fixmatch_sham_v1.0.0/` | ResNet 1/10% training and frozen seed code |
+| `convnext_resnet_matched_pilot_2026-11-28/` | Dated ConvNeXt pilot and protocol source |
 | `convnext_resnet_matched_campaign_2026-11-28/` | ConvNeXt 1/10% training and evaluation code |
 | `resnet18_common_midbudgets_2026-11-29/`, `convnext_common_midbudgets_2026-12-02/` | 3/5/7% code |
 | `fullbudget_100pct_preparation_2026-12-03/`, `fullbudget_100pct_crossdomain_2026-12-10/` | 100% supervised reference and evaluation code |
