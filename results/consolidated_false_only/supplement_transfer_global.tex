@@ -1,0 +1,28 @@
+\begin{tabular}{llllllllllll}
+\hline
+architecture & budget\_pct & metric & family & p\_holm & p\_holm\_secondary\_family\_b & mean & ci\_low & ci\_high & t & df & p\_raw \\
+\hline
+resnet18 & 1 & auc & Per-architecture Holm (5) & 0.00475824 & Not recorded & 0.04511 & 0.030751 & 0.0594691 & 8.72241 & 4 & 0.000951647 \\
+resnet18 & 1 & ap & Per-architecture Holm (5) & 0.0140102 & Not recorded & 0.0808544 & 0.0444742 & 0.117235 & 6.1706 & 4 & 0.00350256 \\
+resnet18 & 1 & f1\_zeroshot & Descriptive & Not recorded & Not recorded & 0.0105916 & -0.037094 & 0.0582773 & 0.616686 & 4 & 0.57081 \\
+resnet18 & 1 & f1\_recal & Descriptive & Not recorded & Not recorded & 0.0575736 & 0.0205044 & 0.0946428 & 4.3122 & 4 & 0.0125242 \\
+resnet18 & 10 & auc & Per-architecture Holm (5) & 0.0332628 & Not recorded & 0.0398038 & 0.0150721 & 0.0645354 & 4.46848 & 4 & 0.0110876 \\
+resnet18 & 10 & ap & Per-architecture Holm (5) & 0.335935 & Not recorded & 0.0377485 & -0.0245824 & 0.100079 & 1.68146 & 4 & 0.167968 \\
+resnet18 & 10 & f1\_zeroshot & Descriptive & Not recorded & Not recorded & 0.0754007 & 0.033141 & 0.11766 & 4.9538 & 4 & 0.00774022 \\
+resnet18 & 10 & f1\_recal & Descriptive & Not recorded & Not recorded & 0.0355416 & -0.014173 & 0.0852563 & 1.98492 & 4 & 0.118135 \\
+convnext\_tiny & 1 & auc & Per-architecture Holm (5) & 1 & Not recorded & -0.00291975 & -0.0175749 & 0.0117354 & -0.55315 & 4 & 0.609619 \\
+convnext\_tiny & 1 & ap & Per-architecture Holm (5) & 1 & Not recorded & 0.0039584 & -0.0374109 & 0.0453277 & 0.265663 & 4 & 0.803629 \\
+convnext\_tiny & 1 & f1\_zeroshot & Descriptive & Not recorded & Not recorded & -0.0250244 & -0.0505209 & 0.000471962 & -2.72505 & 4 & 0.0527114 \\
+convnext\_tiny & 1 & f1\_recal & Descriptive & Not recorded & Not recorded & -0.00416798 & -0.0344929 & 0.0261569 & -0.381606 & 4 & 0.722159 \\
+convnext\_tiny & 10 & auc & Per-architecture Holm (5) & 1 & Not recorded & 0.00502087 & -0.00571488 & 0.0157566 & 1.29848 & 4 & 0.263924 \\
+convnext\_tiny & 10 & ap & Per-architecture Holm (5) & 1 & Not recorded & 0.0134899 & -0.024073 & 0.0510528 & 0.997101 & 4 & 0.375147 \\
+convnext\_tiny & 10 & f1\_zeroshot & Descriptive & Not recorded & Not recorded & -0.00926304 & -0.0788542 & 0.0603281 & -0.369563 & 4 & 0.730441 \\
+convnext\_tiny & 10 & f1\_recal & Descriptive & Not recorded & Not recorded & 0.0121785 & -0.021823 & 0.04618 & 0.994456 & 4 & 0.376288 \\
+resnet18 & 1 minus 10 & auc & Per-architecture Holm (5) & 0.64241 & Not recorded & 0.00530628 & -0.024075 & 0.0346876 & 0.501427 & 4 & 0.64241 \\
+convnext\_tiny & 1 minus 10 & auc & Per-architecture Holm (5) & 1 & Not recorded & -0.00794061 & -0.0282126 & 0.0123314 & -1.08754 & 4 & 0.337941 \\
+contrast & 1 & auc & Exploratory AUC-only Holm (2) & 0.00413553 & 0.00827106 & 0.0480298 & 0.0292738 & 0.0667858 & 7.10984 & 4 & 0.00206776 \\
+contrast & 1 & ap & Secondary family B & Not recorded & 0.103123 & 0.076896 & 0.00850592 & 0.145286 & 3.12176 & 4 & 0.0354662 \\
+contrast & 10 & auc & Exploratory AUC-only Holm (2) & 0.0343744 & 0.103123 & 0.0347829 & 0.00416584 & 0.0653999 & 3.15422 & 4 & 0.0343744 \\
+contrast & 10 & ap & Secondary family B & Not recorded & 0.483594 & 0.0242585 & -0.0630715 & 0.111589 & 0.771241 & 4 & 0.483594 \\
+\hline
+\end{tabular}

@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.1.0 — 2026-12-11
+
+- Replaced ResNet 1%/10% transfer inputs with image-identified predictions
+  evaluated using `cudnn.benchmark=False`.
+- Recomputed target-validation F1, per-direction effects, seed-level effects,
+  confidence intervals, and planned Holm tests.
+- Regenerated the affected article figures and tables; retained raw NPZ scores
+  and per-run metadata with SHA-256 hashes.
+- Removed the superseded architecture comparison export.
+
 ## v1.0.0 — 2026-12-10
 
 - Added the frozen common-protocol training, evaluation, and analysis code.

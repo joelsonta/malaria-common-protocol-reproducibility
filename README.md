@@ -4,8 +4,7 @@ This repository records the new ResNet-18 and ConvNeXt-Tiny experiments under
 the frozen BF16 common protocol. It is separate from the original ConvNeXt
 v1.0.0 publication release, which is pinned as a Git submodule.
 
-**Status:** This repository contains the current consolidated common-protocol
-snapshot. The original FP16/early-stopping results in the submodule are
+**Status:** v1.1.0 contains consolidated common-protocol results. The original FP16/early-stopping results in the submodule are
 historical and excluded from these estimates. See
 [`REPRODUCIBILITY_STATUS.md`](REPRODUCIBILITY_STATUS.md).
 
@@ -42,15 +41,14 @@ exploratory.
 | `resnet18_traceable_1_10_2026-12-10/` | ResNet per-image transfer reevaluation and audit code |
 | `results/article_snapshot/` | Existing lightweight figures, tables, detailed scores and audits |
 | `raw_predictions/` | Per-image ConvNeXt, new ResNet and supervised 100% predictions |
-| `results/reanalysis_false_only/` | Recomputed seed-level effects and Holm tests |
+| `results/consolidated_false_only/` | Regenerated figures, tables and plotted values |
 | `inputs/` | Portable input CSVs and configuration for regenerating the figures and tables |
 | `environment/` | Original requirements and observed Python package versions |
 
 The source scripts retain their original directory names and relative path
 contracts. Run them from a complete study workspace containing the image
 patches and the checkpoints; this repository alone does not include either.
-The `results/article_snapshot/` directory is a frozen export of existing
-results and is not silently replaced.
+The `results/article_snapshot/` directory contains current consolidated figures and tables.
 
 `raw_predictions/convnext_1_10/` contains 240 original `.csv.gz` prediction
 files with sidecar metadata; `raw_predictions/convnext_3_5_7/` contains 360.
