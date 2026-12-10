@@ -1,4 +1,4 @@
-# v1.1.2 — Reproducibility pipeline maintenance
+# v1.1.3 — Reproducibility pipeline maintenance
 
 This patch updates the ResNet evaluation/archive scripts to use only the new
 image-identified predictions, verifies their internal SHA-256 manifest, and

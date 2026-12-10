@@ -1,6 +1,13 @@
 # Changelog
 
-## v1.1.2 — 2026-12-11
+## v1.1.3 — 2026-12-11
+
+- Complete ResNet metric exports with frozen split and test-ID hashes.
+- Copy metric exports and internal score manifest in the publication helper.
+- Verify full Git-tracked file coverage in the root SHA-256 manifest.
+
+
+## v1.1.3 — 2026-12-11
 
 - Removed legacy-score comparison from the evaluation/archive pipeline.
 - Added internal ResNet manifest validation and CI checks for CSV regeneration.

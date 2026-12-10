@@ -26,6 +26,13 @@ def main() -> None:
             actual = hashlib.file_digest(stream, "sha256").hexdigest()
         if actual != digest:
             raise RuntimeError(f"SHA-256 mismatch: {rel}")
+    tracked = subprocess.check_output(["git", "-C", str(ROOT), "ls-files", "-z"]).split(b"\0")
+    tracked_paths = {x.decode() for x in tracked if x and x.decode() != "malaria_ssl_budget_matched_reproducibility-v1.0.0" and not x.decode().startswith("malaria_ssl_budget_matched_reproducibility-v1.0.0/") and x.decode() != "SHA256SUMS.txt"}
+    manifested_paths = {line.split("  ", 1)[1] for line in lines}
+    missing_entries = tracked_paths - manifested_paths
+    stale_entries = manifested_paths - tracked_paths
+    if missing_entries or stale_entries:
+        raise RuntimeError(f"Manifest coverage mismatch: missing={len(missing_entries)}, stale={len(stale_entries)}")
     commit = subprocess.check_output(
         ["git", "-C", str(RELEASE), "rev-parse", "HEAD"], text=True
     ).strip()

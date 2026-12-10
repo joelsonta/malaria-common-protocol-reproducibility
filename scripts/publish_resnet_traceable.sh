@@ -12,7 +12,7 @@ count=$(find "$source_dir/scores" -name '*.npz' -type f | wc -l)
 [[ "$count" -eq 240 ]] || { echo "Expected 240 NPZ, found $count" >&2; exit 1; }
 mkdir -p "$target"
 cp -a "$source_dir/scores" "$target/"
-cp "$source_dir/checkpoint_manifest.csv" "$target/"
+cp "$source_dir/checkpoint_manifest.csv" "$source_dir/new_metrics.csv" "$source_dir/SHA256SUMS" "$target/"
 python3 scripts/build_resnet_transfer_inputs.py
 git add -f raw_predictions/resnet18_1_10_false inputs/resnet18_transfer.csv inputs/resnet18_transfer_metadata.csv
 python3 scripts/update_manifest.py

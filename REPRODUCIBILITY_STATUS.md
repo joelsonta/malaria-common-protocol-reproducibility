@@ -1,4 +1,4 @@
-# Reproducibility status — 2026-12-11 (v1.1.2)
+# Reproducibility status — 2026-12-11 (v1.1.3)
 
 This release pins the original v1.0.0 repository as a submodule and includes
 the dated common-protocol code, split provenance, input CSVs, statistical
