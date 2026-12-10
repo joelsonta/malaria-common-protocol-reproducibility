@@ -1,0 +1,9 @@
+{
+  "score_files": 240,
+  "paired_cells": 120,
+  "directions": 12,
+  "budgets": 2,
+  "seeds": 5,
+  "missing": 0,
+  "protocol_sha256": "ff3d9b0c2c1d4ea2f735bea3252a0d2bb14dd289e08ff29675429457c2d73c34"
+}

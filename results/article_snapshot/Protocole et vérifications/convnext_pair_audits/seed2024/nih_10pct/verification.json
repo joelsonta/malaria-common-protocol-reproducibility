@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "pair": "nih seed2024 budget10%",
+  "n_arms": 2,
+  "initial_state_sha256": "c06530f08eca3035d1d054f9c1cc16d17bc7c75b2337f09fe008113fe8a2c20f",
+  "phase1_adam_steps_each": 520,
+  "phase2_adam_steps_each": 9360,
+  "losses_finite": true,
+  "paired_val_test_ids": 10918,
+  "effects_fixmatch_minus_sham": {
+    "auc": -0.0011256599429514402,
+    "ap": -0.0008817220472826515,
+    "f1_zeroshot": -0.0038140985207084643
+  },
+  "gpu_seconds_cuda_events_total": 2782.79359375,
+  "wall_seconds_total": 2784.0972055059974
+}

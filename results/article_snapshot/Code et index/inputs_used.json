@@ -1,0 +1,89 @@
+{
+  "release": "/run/media/joel/New Volume/experiences/malaria_ssl_budget_matched_reproducibility-v1.0.0",
+  "protocol": "/run/media/joel/New Volume/experiences/convnext_resnet_matched_pilot_2026-11-28/PROTOCOL_2026-11-28.md",
+  "inputs": [
+    {
+      "architecture": "convnext_tiny",
+      "context": "in_domain",
+      "results": "/run/media/joel/New Volume/experiences/paper_inputs_legacy/convnext_tiny_in_domain.csv",
+      "metadata": "/run/media/joel/New Volume/experiences/paper_inputs_legacy/convnext_tiny_in_domain_metadata.csv"
+    },
+    {
+      "architecture": "convnext_tiny",
+      "context": "transfer",
+      "results": "/run/media/joel/New Volume/experiences/paper_inputs_legacy/convnext_tiny_transfer.csv",
+      "metadata": "/run/media/joel/New Volume/experiences/paper_inputs_legacy/convnext_tiny_transfer_metadata.csv"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "in_domain",
+      "results": "/run/media/joel/New Volume/experiences/paper_inputs_legacy/resnet18_in_domain.csv",
+      "metadata": "/run/media/joel/New Volume/experiences/paper_inputs_legacy/resnet18_in_domain_metadata.csv"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "results": "/run/media/joel/New Volume/experiences/paper_inputs_legacy/resnet18_transfer.csv",
+      "metadata": "/run/media/joel/New Volume/experiences/paper_inputs_legacy/resnet18_transfer_metadata.csv"
+    },
+    {
+      "architecture": "convnext_tiny",
+      "context": "transfer",
+      "format": "supervised",
+      "results": "/run/media/joel/New Volume/experiences/fullbudget_100pct_crossdomain_2026-12-10/convnext/metrics.csv",
+      "metadata": "/run/media/joel/New Volume/experiences/paper_inputs_final/convnext_tiny_100pct_transfer_metadata.csv",
+      "metrics": {
+        "auc": "auc",
+        "ap": "ap",
+        "f1_zeroshot": "f1_zeroshot"
+      }
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "format": "supervised",
+      "results": "/run/media/joel/New Volume/experiences/fullbudget_100pct_crossdomain_2026-12-10/resnet/metrics.csv",
+      "metadata": "/run/media/joel/New Volume/experiences/paper_inputs_final/resnet18_100pct_transfer_metadata.csv",
+      "metrics": {
+        "auc": "auc",
+        "ap": "ap",
+        "f1_zeroshot": "f1_zeroshot"
+      }
+    },
+    {
+      "architecture": "convnext_tiny",
+      "context": "in_domain",
+      "format": "supervised",
+      "results": "/run/media/joel/New Volume/experiences/fullbudget_100pct_crossdomain_2026-12-10/in_domain_100/convnext/metrics.csv",
+      "metadata": "convnext_tiny_100pct_in_domain_metadata.csv",
+      "columns": {
+        "source": "dataset"
+      },
+      "metrics": {
+        "auc": "auc",
+        "ap": "ap",
+        "f1_zeroshot": "f1_zeroshot"
+      }
+    },
+    {
+      "architecture": "resnet18",
+      "context": "in_domain",
+      "format": "supervised",
+      "results": "/run/media/joel/New Volume/experiences/fullbudget_100pct_crossdomain_2026-12-10/in_domain_100/resnet/metrics.csv",
+      "metadata": "resnet18_100pct_in_domain_metadata.csv",
+      "columns": {
+        "source": "dataset"
+      },
+      "metrics": {
+        "auc": "auc",
+        "ap": "ap",
+        "f1_zeroshot": "f1_zeroshot"
+      }
+    }
+  ],
+  "notes": [
+    "Some historical ResNet scores were checked by label order. Image IDs are unavailable in those archives.",
+    "Corrected NIH ResNet transfer used cuDNN benchmark=True. ConvNeXt 1% and 10% transfer used False.",
+    "Secondary Holm family B contains AUC and AP at both budgets. The AUC-only Holm correction is exploratory."
+  ]
+}

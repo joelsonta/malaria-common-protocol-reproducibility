@@ -1,0 +1,68 @@
+# Malaria cell classification: common protocol reproducibility
+
+This repository records the new ResNet-18 and ConvNeXt-Tiny experiments under
+the frozen BF16 common protocol. It is separate from the original ConvNeXt
+v1.0.0 publication release, which is pinned as a Git submodule.
+
+## Study contract
+
+- Four datasets: IML, NIH, BBBC041 and PlasmoCount; five seeds: 7, 42, 123,
+  314 and 2024.
+- Binary labels 0/1 and the exact v1.0.0 split assignments.
+- FixMatch and sham at 1%, 3%, 5%, 7% and 10% labels, with matched Adam update
+  counts per pair. The 100% runs are supervised references, not FixMatch pairs.
+- BF16 without GradScaler, five head-only epochs plus 20 fixed phase-two
+  epochs, source-validation checkpoint selection. See the dated protocols for
+  the remaining settings and documented architecture-specific adaptations.
+- The original ConvNeXt FP16/early-stopping outputs are kept in the pinned
+  submodule for provenance; they do not count as common-protocol results.
+
+## Contents
+
+| Path | Purpose |
+| --- | --- |
+| `malaria_ssl_budget_matched_reproducibility-v1.0.0/` | Original release, pinned by Git submodule |
+| `protocol/` | Dated common protocol and test families |
+| `resnet18_fixmatch_sham_v1.0.0/` | ResNet 1/10% training and frozen seed code |
+| `convnext_resnet_matched_campaign_2026-11-28/` | ConvNeXt 1/10% training and evaluation code |
+| `resnet18_common_midbudgets_2026-11-29/`, `convnext_common_midbudgets_2026-12-02/` | 3/5/7% code |
+| `fullbudget_100pct_preparation_2026-12-03/`, `fullbudget_100pct_crossdomain_2026-12-10/` | 100% supervised reference and evaluation code |
+| `resnet18_traceable_1_10_2026-12-10/` | ResNet per-image transfer reevaluation and audit code |
+| `results/article_snapshot/` | Existing lightweight figures, tables, detailed scores and audits |
+| `inputs/` | Portable input CSVs and configuration for regenerating the figures and tables |
+| `environment/` | Original requirements and observed Python package versions |
+
+The source scripts retain their original directory names and relative path
+contracts. Run them from a complete study workspace containing the image
+patches and the checkpoints; this repository alone does not include either.
+The `results/article_snapshot/` directory is a frozen export of existing
+results. The ongoing ResNet per-image transfer audit will be added only after
+completion and review; this snapshot is not silently replaced.
+
+## Verify the code and data splits
+
+```bash
+git clone --recurse-submodules https://github.com/joelsonta/malaria-common-protocol-reproducibility.git
+cd malaria-common-protocol-reproducibility
+python3 scripts/verify_bundle.py
+```
+
+To rebuild the current figures and tables from the bundled detailed CSVs:
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r environment/requirements-analysis.txt
+.venv/bin/python build_fixmatch_paper.py --config inputs/inputs.json --output reproduced_article
+```
+
+The bundle verifier also validates the original release. For model inference, obtain
+the source images under the provider terms documented in the original
+release's `data/README.md`, then place the patches at paths expected by the
+frozen splits. Saved checkpoints are intentionally excluded because of their
+size; checkpoint hashes in the audits identify the exact models.
+
+## Licenses
+
+Code: MIT. Author-generated documentation and numerical artifacts: CC BY 4.0.
+Source dataset images keep their providers' terms and are not distributed here.
+See `LICENSES/README.md`.

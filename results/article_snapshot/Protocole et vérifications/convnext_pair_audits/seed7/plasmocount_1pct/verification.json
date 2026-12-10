@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "pair": "plasmocount seed7 budget1%",
+  "n_arms": 2,
+  "initial_state_sha256": "220e9f1ec3aff82b63f57c35bd1a560b3682f6ce939eae59f1f7dcd6400b8135",
+  "phase1_adam_steps_each": 70,
+  "phase2_adam_steps_each": 13300,
+  "losses_finite": true,
+  "paired_val_test_ids": 14578,
+  "effects_fixmatch_minus_sham": {
+    "auc": 0.0001283164337859688,
+    "ap": 0.0016051007543366191,
+    "f1_zeroshot": -0.0018594991426984508
+  },
+  "gpu_seconds_cuda_events_total": 3974.6625078125003,
+  "wall_seconds_total": 3975.9697239210363
+}

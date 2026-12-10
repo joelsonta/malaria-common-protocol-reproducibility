@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "pair": "plasmocount seed2024 budget3%",
+  "n_arms": 2,
+  "initial_state_sha256": "c06530f08eca3035d1d054f9c1cc16d17bc7c75b2337f09fe008113fe8a2c20f",
+  "phase1_adam_steps_each": 210,
+  "phase2_adam_steps_each": 13400,
+  "losses_finite": true,
+  "paired_val_test_ids": 13972,
+  "effects_fixmatch_minus_sham": {
+    "auc": 9.023250533624072e-05,
+    "ap": 0.0004738163624514735,
+    "f1_zeroshot": 0.0006299446339073089
+  },
+  "gpu_seconds_cuda_events_total": 3750.7443740234376,
+  "wall_seconds_total": 3751.7492507910356
+}

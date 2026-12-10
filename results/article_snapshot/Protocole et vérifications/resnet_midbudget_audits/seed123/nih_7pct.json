@@ -1,0 +1,29 @@
+{
+  "arms": {
+    "fixmatch": {
+      "checkpoint_sha256": "50f26c94d2f63cd86cd5629d1c2db286291283ecbcc0ee18b18696957e14d99e",
+      "phase1_adam_steps": 360,
+      "phase2_adam_steps": 9500,
+      "prediction_rows": 11214,
+      "predictions_identified_sha256": "9d0ccab1570ad1d6aa6eb55dca711c981ef083b686567d72e9681cd7e10cac22",
+      "raw_scores_sha256": "a29c03e693f1d668201bec909e0407225b7e8aef6b734fe49733ce443d9ac528",
+      "run_summary_sha256": "717f0c7753c78f4da5dc64da4025be1b974fd9ca410c7a1ba940b8bef585b923"
+    },
+    "sham": {
+      "checkpoint_sha256": "840e8079ece1cc4b847afb42c266f7c08aa967c45e7583dd75ecd0280fcc1216",
+      "phase1_adam_steps": 360,
+      "phase2_adam_steps": 9500,
+      "prediction_rows": 11214,
+      "predictions_identified_sha256": "b7f97a16b87c54406d0cef93abf6cddc7355ae8555658a1bb6b0a9916730aa5e",
+      "raw_scores_sha256": "028f950221009251fd7db440abac2de1bc0757a9bc4a069b1272e5fd8e2d525b",
+      "run_summary_sha256": "8b973a19933be92763e49f4cdc8f3f0ca44d4ec85b5ba8472a555d8235887324"
+    }
+  },
+  "budget_pct": 7,
+  "dataset": "nih",
+  "protocol_sha256": "ff3d9b0c2c1d4ea2f735bea3252a0d2bb14dd289e08ff29675429457c2d73c34",
+  "release_manifest_sha256": "e4588ec35dd85310152376c28d71c4c2a6f0116a27d55120cc7046719a7c1dbc",
+  "seed": 123,
+  "split_sha256": "d02f1a3e4b41a2ca5d7331980f17c8feb4a776f59f712876a211faa85797f015",
+  "status": "PASS"
+}

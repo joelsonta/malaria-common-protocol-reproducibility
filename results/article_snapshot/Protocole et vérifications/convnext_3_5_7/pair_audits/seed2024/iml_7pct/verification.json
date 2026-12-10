@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "pair": "iml seed2024 budget7%",
+  "n_arms": 2,
+  "initial_state_sha256": "c06530f08eca3035d1d054f9c1cc16d17bc7c75b2337f09fe008113fe8a2c20f",
+  "phase1_adam_steps_each": 510,
+  "phase2_adam_steps_each": 13440,
+  "losses_finite": true,
+  "paired_val_test_ids": 15328,
+  "effects_fixmatch_minus_sham": {
+    "auc": -0.00011914690813774609,
+    "ap": -0.008651054455439566,
+    "f1_zeroshot": -0.007441791924550523
+  },
+  "gpu_seconds_cuda_events_total": 3914.946732421875,
+  "wall_seconds_total": 3916.015864141984
+}

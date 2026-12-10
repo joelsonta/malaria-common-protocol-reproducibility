@@ -1,0 +1,1315 @@
+{
+  "legacy_order_allowed": false,
+  "omitted_pairs": [
+    {
+      "architecture": "resnet18",
+      "context": "in_domain",
+      "budget": 1,
+      "seed": 42,
+      "source": "iml",
+      "target": "iml",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/workspaces/seed42/training/runs_v2b_fixmatch/iml_1pct/raw_scores_tta.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "in_domain",
+      "budget": 1,
+      "seed": 42,
+      "source": "nih",
+      "target": "nih",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_second_pc_import_2026-12-08/outputs/nih_weighted/resnet18_nih_weighted_rerun_outputs/workspaces/seed42/training/runs_v2b_fixmatch/nih_1pct/raw_scores_tta.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "in_domain",
+      "budget": 1,
+      "seed": 42,
+      "source": "bbbc041",
+      "target": "bbbc041",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/workspaces/seed42/training/runs_v2b_fixmatch/bbbc041_1pct/raw_scores_tta.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "in_domain",
+      "budget": 1,
+      "seed": 42,
+      "source": "plasmocount",
+      "target": "plasmocount",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/workspaces/seed42/training/runs_v2b_fixmatch/plasmocount_1pct/raw_scores_tta.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "in_domain",
+      "budget": 1,
+      "seed": 2024,
+      "source": "iml",
+      "target": "iml",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/workspaces/seed2024/training/runs_v2b_fixmatch/iml_1pct/raw_scores_tta.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "in_domain",
+      "budget": 1,
+      "seed": 2024,
+      "source": "nih",
+      "target": "nih",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_second_pc_import_2026-12-08/outputs/nih_weighted/resnet18_nih_weighted_rerun_outputs/workspaces/seed2024/training/runs_v2b_fixmatch/nih_1pct/raw_scores_tta.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "in_domain",
+      "budget": 1,
+      "seed": 2024,
+      "source": "bbbc041",
+      "target": "bbbc041",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/workspaces/seed2024/training/runs_v2b_fixmatch/bbbc041_1pct/raw_scores_tta.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "in_domain",
+      "budget": 1,
+      "seed": 2024,
+      "source": "plasmocount",
+      "target": "plasmocount",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/workspaces/seed2024/training/runs_v2b_fixmatch/plasmocount_1pct/raw_scores_tta.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "in_domain",
+      "budget": 1,
+      "seed": 123,
+      "source": "iml",
+      "target": "iml",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/workspaces/seed123/training/runs_v2b_fixmatch/iml_1pct/raw_scores_tta.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "in_domain",
+      "budget": 1,
+      "seed": 123,
+      "source": "nih",
+      "target": "nih",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_second_pc_import_2026-12-08/outputs/nih_weighted/resnet18_nih_weighted_rerun_outputs/workspaces/seed123/training/runs_v2b_fixmatch/nih_1pct/raw_scores_tta.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "in_domain",
+      "budget": 1,
+      "seed": 123,
+      "source": "bbbc041",
+      "target": "bbbc041",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/workspaces/seed123/training/runs_v2b_fixmatch/bbbc041_1pct/raw_scores_tta.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "in_domain",
+      "budget": 1,
+      "seed": 123,
+      "source": "plasmocount",
+      "target": "plasmocount",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/workspaces/seed123/training/runs_v2b_fixmatch/plasmocount_1pct/raw_scores_tta.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "in_domain",
+      "budget": 1,
+      "seed": 314,
+      "source": "iml",
+      "target": "iml",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/workspaces/seed314/training/runs_v2b_fixmatch/iml_1pct/raw_scores_tta.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "in_domain",
+      "budget": 1,
+      "seed": 314,
+      "source": "nih",
+      "target": "nih",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_second_pc_import_2026-12-08/outputs/nih_weighted/resnet18_nih_weighted_rerun_outputs/workspaces/seed314/training/runs_v2b_fixmatch/nih_1pct/raw_scores_tta.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "in_domain",
+      "budget": 1,
+      "seed": 314,
+      "source": "bbbc041",
+      "target": "bbbc041",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/workspaces/seed314/training/runs_v2b_fixmatch/bbbc041_1pct/raw_scores_tta.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "in_domain",
+      "budget": 1,
+      "seed": 314,
+      "source": "plasmocount",
+      "target": "plasmocount",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/workspaces/seed314/training/runs_v2b_fixmatch/plasmocount_1pct/raw_scores_tta.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "in_domain",
+      "budget": 1,
+      "seed": 7,
+      "source": "iml",
+      "target": "iml",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/workspaces/seed7/training/runs_v2b_fixmatch/iml_1pct/raw_scores_tta.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "in_domain",
+      "budget": 1,
+      "seed": 7,
+      "source": "nih",
+      "target": "nih",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_second_pc_import_2026-12-08/outputs/nih_weighted/resnet18_nih_weighted_rerun_outputs/workspaces/seed7/training/runs_v2b_fixmatch/nih_1pct/raw_scores_tta.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "in_domain",
+      "budget": 1,
+      "seed": 7,
+      "source": "bbbc041",
+      "target": "bbbc041",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/workspaces/seed7/training/runs_v2b_fixmatch/bbbc041_1pct/raw_scores_tta.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "in_domain",
+      "budget": 1,
+      "seed": 7,
+      "source": "plasmocount",
+      "target": "plasmocount",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/workspaces/seed7/training/runs_v2b_fixmatch/plasmocount_1pct/raw_scores_tta.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "in_domain",
+      "budget": 3,
+      "seed": 42,
+      "source": "nih",
+      "target": "nih",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_second_pc_import_2026-12-08/outputs/nih_weighted/resnet18_nih_weighted_rerun_outputs/workspaces/seed42/training/runs_v2b_fixmatch/nih_3pct/raw_scores_tta.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "in_domain",
+      "budget": 3,
+      "seed": 2024,
+      "source": "nih",
+      "target": "nih",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_second_pc_import_2026-12-08/outputs/nih_weighted/resnet18_nih_weighted_rerun_outputs/workspaces/seed2024/training/runs_v2b_fixmatch/nih_3pct/raw_scores_tta.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "in_domain",
+      "budget": 3,
+      "seed": 123,
+      "source": "nih",
+      "target": "nih",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_second_pc_import_2026-12-08/outputs/nih_weighted/resnet18_nih_weighted_rerun_outputs/workspaces/seed123/training/runs_v2b_fixmatch/nih_3pct/raw_scores_tta.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "in_domain",
+      "budget": 3,
+      "seed": 314,
+      "source": "nih",
+      "target": "nih",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_second_pc_import_2026-12-08/outputs/nih_weighted/resnet18_nih_weighted_rerun_outputs/workspaces/seed314/training/runs_v2b_fixmatch/nih_3pct/raw_scores_tta.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "in_domain",
+      "budget": 3,
+      "seed": 7,
+      "source": "nih",
+      "target": "nih",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_second_pc_import_2026-12-08/outputs/nih_weighted/resnet18_nih_weighted_rerun_outputs/workspaces/seed7/training/runs_v2b_fixmatch/nih_3pct/raw_scores_tta.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "in_domain",
+      "budget": 5,
+      "seed": 42,
+      "source": "nih",
+      "target": "nih",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_second_pc_import_2026-12-08/outputs/nih_weighted/resnet18_nih_weighted_rerun_outputs/workspaces/seed42/training/runs_v2b_fixmatch/nih_5pct/raw_scores_tta.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "in_domain",
+      "budget": 5,
+      "seed": 2024,
+      "source": "nih",
+      "target": "nih",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_second_pc_import_2026-12-08/outputs/nih_weighted/resnet18_nih_weighted_rerun_outputs/workspaces/seed2024/training/runs_v2b_fixmatch/nih_5pct/raw_scores_tta.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "in_domain",
+      "budget": 5,
+      "seed": 123,
+      "source": "nih",
+      "target": "nih",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_second_pc_import_2026-12-08/outputs/nih_weighted/resnet18_nih_weighted_rerun_outputs/workspaces/seed123/training/runs_v2b_fixmatch/nih_5pct/raw_scores_tta.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "in_domain",
+      "budget": 5,
+      "seed": 314,
+      "source": "nih",
+      "target": "nih",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_second_pc_import_2026-12-08/outputs/nih_weighted/resnet18_nih_weighted_rerun_outputs/workspaces/seed314/training/runs_v2b_fixmatch/nih_5pct/raw_scores_tta.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "in_domain",
+      "budget": 5,
+      "seed": 7,
+      "source": "nih",
+      "target": "nih",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_second_pc_import_2026-12-08/outputs/nih_weighted/resnet18_nih_weighted_rerun_outputs/workspaces/seed7/training/runs_v2b_fixmatch/nih_5pct/raw_scores_tta.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "in_domain",
+      "budget": 7,
+      "seed": 42,
+      "source": "nih",
+      "target": "nih",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_second_pc_import_2026-12-08/outputs/nih_weighted/resnet18_nih_weighted_rerun_outputs/workspaces/seed42/training/runs_v2b_fixmatch/nih_7pct/raw_scores_tta.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "in_domain",
+      "budget": 7,
+      "seed": 2024,
+      "source": "nih",
+      "target": "nih",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_second_pc_import_2026-12-08/outputs/nih_weighted/resnet18_nih_weighted_rerun_outputs/workspaces/seed2024/training/runs_v2b_fixmatch/nih_7pct/raw_scores_tta.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "in_domain",
+      "budget": 7,
+      "seed": 123,
+      "source": "nih",
+      "target": "nih",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_second_pc_import_2026-12-08/outputs/nih_weighted/resnet18_nih_weighted_rerun_outputs/workspaces/seed123/training/runs_v2b_fixmatch/nih_7pct/raw_scores_tta.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "in_domain",
+      "budget": 7,
+      "seed": 314,
+      "source": "nih",
+      "target": "nih",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_second_pc_import_2026-12-08/outputs/nih_weighted/resnet18_nih_weighted_rerun_outputs/workspaces/seed314/training/runs_v2b_fixmatch/nih_7pct/raw_scores_tta.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "in_domain",
+      "budget": 7,
+      "seed": 7,
+      "source": "nih",
+      "target": "nih",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_second_pc_import_2026-12-08/outputs/nih_weighted/resnet18_nih_weighted_rerun_outputs/workspaces/seed7/training/runs_v2b_fixmatch/nih_7pct/raw_scores_tta.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "in_domain",
+      "budget": 10,
+      "seed": 42,
+      "source": "iml",
+      "target": "iml",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/workspaces/seed42/training/runs_v2b_fixmatch/iml_10pct/raw_scores_tta.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "in_domain",
+      "budget": 10,
+      "seed": 42,
+      "source": "nih",
+      "target": "nih",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_second_pc_import_2026-12-08/outputs/nih_weighted/resnet18_nih_weighted_rerun_outputs/workspaces/seed42/training/runs_v2b_fixmatch/nih_10pct/raw_scores_tta.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "in_domain",
+      "budget": 10,
+      "seed": 42,
+      "source": "bbbc041",
+      "target": "bbbc041",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/workspaces/seed42/training/runs_v2b_fixmatch/bbbc041_10pct/raw_scores_tta.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "in_domain",
+      "budget": 10,
+      "seed": 42,
+      "source": "plasmocount",
+      "target": "plasmocount",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/workspaces/seed42/training/runs_v2b_fixmatch/plasmocount_10pct/raw_scores_tta.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "in_domain",
+      "budget": 10,
+      "seed": 2024,
+      "source": "iml",
+      "target": "iml",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/workspaces/seed2024/training/runs_v2b_fixmatch/iml_10pct/raw_scores_tta.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "in_domain",
+      "budget": 10,
+      "seed": 2024,
+      "source": "nih",
+      "target": "nih",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_second_pc_import_2026-12-08/outputs/nih_weighted/resnet18_nih_weighted_rerun_outputs/workspaces/seed2024/training/runs_v2b_fixmatch/nih_10pct/raw_scores_tta.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "in_domain",
+      "budget": 10,
+      "seed": 2024,
+      "source": "bbbc041",
+      "target": "bbbc041",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/workspaces/seed2024/training/runs_v2b_fixmatch/bbbc041_10pct/raw_scores_tta.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "in_domain",
+      "budget": 10,
+      "seed": 2024,
+      "source": "plasmocount",
+      "target": "plasmocount",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/workspaces/seed2024/training/runs_v2b_fixmatch/plasmocount_10pct/raw_scores_tta.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "in_domain",
+      "budget": 10,
+      "seed": 123,
+      "source": "iml",
+      "target": "iml",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/workspaces/seed123/training/runs_v2b_fixmatch/iml_10pct/raw_scores_tta.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "in_domain",
+      "budget": 10,
+      "seed": 123,
+      "source": "nih",
+      "target": "nih",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_second_pc_import_2026-12-08/outputs/nih_weighted/resnet18_nih_weighted_rerun_outputs/workspaces/seed123/training/runs_v2b_fixmatch/nih_10pct/raw_scores_tta.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "in_domain",
+      "budget": 10,
+      "seed": 123,
+      "source": "bbbc041",
+      "target": "bbbc041",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/workspaces/seed123/training/runs_v2b_fixmatch/bbbc041_10pct/raw_scores_tta.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "in_domain",
+      "budget": 10,
+      "seed": 123,
+      "source": "plasmocount",
+      "target": "plasmocount",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/workspaces/seed123/training/runs_v2b_fixmatch/plasmocount_10pct/raw_scores_tta.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "in_domain",
+      "budget": 10,
+      "seed": 314,
+      "source": "iml",
+      "target": "iml",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/workspaces/seed314/training/runs_v2b_fixmatch/iml_10pct/raw_scores_tta.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "in_domain",
+      "budget": 10,
+      "seed": 314,
+      "source": "nih",
+      "target": "nih",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_second_pc_import_2026-12-08/outputs/nih_weighted/resnet18_nih_weighted_rerun_outputs/workspaces/seed314/training/runs_v2b_fixmatch/nih_10pct/raw_scores_tta.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "in_domain",
+      "budget": 10,
+      "seed": 314,
+      "source": "bbbc041",
+      "target": "bbbc041",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/workspaces/seed314/training/runs_v2b_fixmatch/bbbc041_10pct/raw_scores_tta.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "in_domain",
+      "budget": 10,
+      "seed": 314,
+      "source": "plasmocount",
+      "target": "plasmocount",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/workspaces/seed314/training/runs_v2b_fixmatch/plasmocount_10pct/raw_scores_tta.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "in_domain",
+      "budget": 10,
+      "seed": 7,
+      "source": "iml",
+      "target": "iml",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/workspaces/seed7/training/runs_v2b_fixmatch/iml_10pct/raw_scores_tta.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "in_domain",
+      "budget": 10,
+      "seed": 7,
+      "source": "nih",
+      "target": "nih",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_second_pc_import_2026-12-08/outputs/nih_weighted/resnet18_nih_weighted_rerun_outputs/workspaces/seed7/training/runs_v2b_fixmatch/nih_10pct/raw_scores_tta.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "in_domain",
+      "budget": 10,
+      "seed": 7,
+      "source": "bbbc041",
+      "target": "bbbc041",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/workspaces/seed7/training/runs_v2b_fixmatch/bbbc041_10pct/raw_scores_tta.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "in_domain",
+      "budget": 10,
+      "seed": 7,
+      "source": "plasmocount",
+      "target": "plasmocount",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/workspaces/seed7/training/runs_v2b_fixmatch/plasmocount_10pct/raw_scores_tta.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 1,
+      "seed": 42,
+      "source": "iml",
+      "target": "nih",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed42/fixmatch/iml_to_nih_1pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 1,
+      "seed": 42,
+      "source": "iml",
+      "target": "bbbc041",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed42/fixmatch/iml_to_bbbc041_1pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 1,
+      "seed": 42,
+      "source": "iml",
+      "target": "plasmocount",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed42/fixmatch/iml_to_plasmocount_1pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 1,
+      "seed": 42,
+      "source": "bbbc041",
+      "target": "iml",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed42/fixmatch/bbbc041_to_iml_1pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 1,
+      "seed": 42,
+      "source": "bbbc041",
+      "target": "nih",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed42/fixmatch/bbbc041_to_nih_1pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 1,
+      "seed": 42,
+      "source": "bbbc041",
+      "target": "plasmocount",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed42/fixmatch/bbbc041_to_plasmocount_1pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 1,
+      "seed": 42,
+      "source": "plasmocount",
+      "target": "iml",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed42/fixmatch/plasmocount_to_iml_1pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 1,
+      "seed": 42,
+      "source": "plasmocount",
+      "target": "nih",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed42/fixmatch/plasmocount_to_nih_1pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 1,
+      "seed": 42,
+      "source": "plasmocount",
+      "target": "bbbc041",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed42/fixmatch/plasmocount_to_bbbc041_1pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 1,
+      "seed": 2024,
+      "source": "iml",
+      "target": "nih",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed2024/fixmatch/iml_to_nih_1pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 1,
+      "seed": 2024,
+      "source": "iml",
+      "target": "bbbc041",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed2024/fixmatch/iml_to_bbbc041_1pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 1,
+      "seed": 2024,
+      "source": "iml",
+      "target": "plasmocount",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed2024/fixmatch/iml_to_plasmocount_1pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 1,
+      "seed": 2024,
+      "source": "bbbc041",
+      "target": "iml",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed2024/fixmatch/bbbc041_to_iml_1pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 1,
+      "seed": 2024,
+      "source": "bbbc041",
+      "target": "nih",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed2024/fixmatch/bbbc041_to_nih_1pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 1,
+      "seed": 2024,
+      "source": "bbbc041",
+      "target": "plasmocount",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed2024/fixmatch/bbbc041_to_plasmocount_1pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 1,
+      "seed": 2024,
+      "source": "plasmocount",
+      "target": "iml",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed2024/fixmatch/plasmocount_to_iml_1pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 1,
+      "seed": 2024,
+      "source": "plasmocount",
+      "target": "nih",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed2024/fixmatch/plasmocount_to_nih_1pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 1,
+      "seed": 2024,
+      "source": "plasmocount",
+      "target": "bbbc041",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed2024/fixmatch/plasmocount_to_bbbc041_1pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 1,
+      "seed": 123,
+      "source": "iml",
+      "target": "nih",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed123/fixmatch/iml_to_nih_1pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 1,
+      "seed": 123,
+      "source": "iml",
+      "target": "bbbc041",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed123/fixmatch/iml_to_bbbc041_1pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 1,
+      "seed": 123,
+      "source": "iml",
+      "target": "plasmocount",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed123/fixmatch/iml_to_plasmocount_1pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 1,
+      "seed": 123,
+      "source": "bbbc041",
+      "target": "iml",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed123/fixmatch/bbbc041_to_iml_1pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 1,
+      "seed": 123,
+      "source": "bbbc041",
+      "target": "nih",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed123/fixmatch/bbbc041_to_nih_1pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 1,
+      "seed": 123,
+      "source": "bbbc041",
+      "target": "plasmocount",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed123/fixmatch/bbbc041_to_plasmocount_1pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 1,
+      "seed": 123,
+      "source": "plasmocount",
+      "target": "iml",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed123/fixmatch/plasmocount_to_iml_1pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 1,
+      "seed": 123,
+      "source": "plasmocount",
+      "target": "nih",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed123/fixmatch/plasmocount_to_nih_1pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 1,
+      "seed": 123,
+      "source": "plasmocount",
+      "target": "bbbc041",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed123/fixmatch/plasmocount_to_bbbc041_1pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 1,
+      "seed": 314,
+      "source": "iml",
+      "target": "nih",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed314/fixmatch/iml_to_nih_1pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 1,
+      "seed": 314,
+      "source": "iml",
+      "target": "bbbc041",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed314/fixmatch/iml_to_bbbc041_1pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 1,
+      "seed": 314,
+      "source": "iml",
+      "target": "plasmocount",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed314/fixmatch/iml_to_plasmocount_1pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 1,
+      "seed": 314,
+      "source": "bbbc041",
+      "target": "iml",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed314/fixmatch/bbbc041_to_iml_1pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 1,
+      "seed": 314,
+      "source": "bbbc041",
+      "target": "nih",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed314/fixmatch/bbbc041_to_nih_1pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 1,
+      "seed": 314,
+      "source": "bbbc041",
+      "target": "plasmocount",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed314/fixmatch/bbbc041_to_plasmocount_1pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 1,
+      "seed": 314,
+      "source": "plasmocount",
+      "target": "iml",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed314/fixmatch/plasmocount_to_iml_1pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 1,
+      "seed": 314,
+      "source": "plasmocount",
+      "target": "nih",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed314/fixmatch/plasmocount_to_nih_1pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 1,
+      "seed": 314,
+      "source": "plasmocount",
+      "target": "bbbc041",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed314/fixmatch/plasmocount_to_bbbc041_1pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 1,
+      "seed": 7,
+      "source": "iml",
+      "target": "nih",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed7/fixmatch/iml_to_nih_1pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 1,
+      "seed": 7,
+      "source": "iml",
+      "target": "bbbc041",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed7/fixmatch/iml_to_bbbc041_1pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 1,
+      "seed": 7,
+      "source": "iml",
+      "target": "plasmocount",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed7/fixmatch/iml_to_plasmocount_1pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 1,
+      "seed": 7,
+      "source": "bbbc041",
+      "target": "iml",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed7/fixmatch/bbbc041_to_iml_1pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 1,
+      "seed": 7,
+      "source": "bbbc041",
+      "target": "nih",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed7/fixmatch/bbbc041_to_nih_1pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 1,
+      "seed": 7,
+      "source": "bbbc041",
+      "target": "plasmocount",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed7/fixmatch/bbbc041_to_plasmocount_1pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 1,
+      "seed": 7,
+      "source": "plasmocount",
+      "target": "iml",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed7/fixmatch/plasmocount_to_iml_1pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 1,
+      "seed": 7,
+      "source": "plasmocount",
+      "target": "nih",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed7/fixmatch/plasmocount_to_nih_1pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 1,
+      "seed": 7,
+      "source": "plasmocount",
+      "target": "bbbc041",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed7/fixmatch/plasmocount_to_bbbc041_1pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 10,
+      "seed": 42,
+      "source": "iml",
+      "target": "nih",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed42/fixmatch/iml_to_nih_10pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 10,
+      "seed": 42,
+      "source": "iml",
+      "target": "bbbc041",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed42/fixmatch/iml_to_bbbc041_10pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 10,
+      "seed": 42,
+      "source": "iml",
+      "target": "plasmocount",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed42/fixmatch/iml_to_plasmocount_10pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 10,
+      "seed": 42,
+      "source": "bbbc041",
+      "target": "iml",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed42/fixmatch/bbbc041_to_iml_10pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 10,
+      "seed": 42,
+      "source": "bbbc041",
+      "target": "nih",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed42/fixmatch/bbbc041_to_nih_10pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 10,
+      "seed": 42,
+      "source": "bbbc041",
+      "target": "plasmocount",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed42/fixmatch/bbbc041_to_plasmocount_10pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 10,
+      "seed": 42,
+      "source": "plasmocount",
+      "target": "iml",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed42/fixmatch/plasmocount_to_iml_10pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 10,
+      "seed": 42,
+      "source": "plasmocount",
+      "target": "nih",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed42/fixmatch/plasmocount_to_nih_10pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 10,
+      "seed": 42,
+      "source": "plasmocount",
+      "target": "bbbc041",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed42/fixmatch/plasmocount_to_bbbc041_10pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 10,
+      "seed": 2024,
+      "source": "iml",
+      "target": "nih",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed2024/fixmatch/iml_to_nih_10pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 10,
+      "seed": 2024,
+      "source": "iml",
+      "target": "bbbc041",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed2024/fixmatch/iml_to_bbbc041_10pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 10,
+      "seed": 2024,
+      "source": "iml",
+      "target": "plasmocount",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed2024/fixmatch/iml_to_plasmocount_10pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 10,
+      "seed": 2024,
+      "source": "bbbc041",
+      "target": "iml",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed2024/fixmatch/bbbc041_to_iml_10pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 10,
+      "seed": 2024,
+      "source": "bbbc041",
+      "target": "nih",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed2024/fixmatch/bbbc041_to_nih_10pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 10,
+      "seed": 2024,
+      "source": "bbbc041",
+      "target": "plasmocount",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed2024/fixmatch/bbbc041_to_plasmocount_10pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 10,
+      "seed": 2024,
+      "source": "plasmocount",
+      "target": "iml",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed2024/fixmatch/plasmocount_to_iml_10pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 10,
+      "seed": 2024,
+      "source": "plasmocount",
+      "target": "nih",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed2024/fixmatch/plasmocount_to_nih_10pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 10,
+      "seed": 2024,
+      "source": "plasmocount",
+      "target": "bbbc041",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed2024/fixmatch/plasmocount_to_bbbc041_10pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 10,
+      "seed": 123,
+      "source": "iml",
+      "target": "nih",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed123/fixmatch/iml_to_nih_10pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 10,
+      "seed": 123,
+      "source": "iml",
+      "target": "bbbc041",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed123/fixmatch/iml_to_bbbc041_10pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 10,
+      "seed": 123,
+      "source": "iml",
+      "target": "plasmocount",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed123/fixmatch/iml_to_plasmocount_10pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 10,
+      "seed": 123,
+      "source": "bbbc041",
+      "target": "iml",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed123/fixmatch/bbbc041_to_iml_10pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 10,
+      "seed": 123,
+      "source": "bbbc041",
+      "target": "nih",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed123/fixmatch/bbbc041_to_nih_10pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 10,
+      "seed": 123,
+      "source": "bbbc041",
+      "target": "plasmocount",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed123/fixmatch/bbbc041_to_plasmocount_10pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 10,
+      "seed": 123,
+      "source": "plasmocount",
+      "target": "iml",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed123/fixmatch/plasmocount_to_iml_10pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 10,
+      "seed": 123,
+      "source": "plasmocount",
+      "target": "nih",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed123/fixmatch/plasmocount_to_nih_10pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 10,
+      "seed": 123,
+      "source": "plasmocount",
+      "target": "bbbc041",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed123/fixmatch/plasmocount_to_bbbc041_10pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 10,
+      "seed": 314,
+      "source": "iml",
+      "target": "nih",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed314/fixmatch/iml_to_nih_10pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 10,
+      "seed": 314,
+      "source": "iml",
+      "target": "bbbc041",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed314/fixmatch/iml_to_bbbc041_10pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 10,
+      "seed": 314,
+      "source": "iml",
+      "target": "plasmocount",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed314/fixmatch/iml_to_plasmocount_10pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 10,
+      "seed": 314,
+      "source": "bbbc041",
+      "target": "iml",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed314/fixmatch/bbbc041_to_iml_10pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 10,
+      "seed": 314,
+      "source": "bbbc041",
+      "target": "nih",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed314/fixmatch/bbbc041_to_nih_10pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 10,
+      "seed": 314,
+      "source": "bbbc041",
+      "target": "plasmocount",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed314/fixmatch/bbbc041_to_plasmocount_10pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 10,
+      "seed": 314,
+      "source": "plasmocount",
+      "target": "iml",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed314/fixmatch/plasmocount_to_iml_10pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 10,
+      "seed": 314,
+      "source": "plasmocount",
+      "target": "nih",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed314/fixmatch/plasmocount_to_nih_10pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 10,
+      "seed": 314,
+      "source": "plasmocount",
+      "target": "bbbc041",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed314/fixmatch/plasmocount_to_bbbc041_10pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 10,
+      "seed": 7,
+      "source": "iml",
+      "target": "nih",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed7/fixmatch/iml_to_nih_10pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 10,
+      "seed": 7,
+      "source": "iml",
+      "target": "bbbc041",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed7/fixmatch/iml_to_bbbc041_10pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 10,
+      "seed": 7,
+      "source": "iml",
+      "target": "plasmocount",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed7/fixmatch/iml_to_plasmocount_10pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 10,
+      "seed": 7,
+      "source": "bbbc041",
+      "target": "iml",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed7/fixmatch/bbbc041_to_iml_10pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 10,
+      "seed": 7,
+      "source": "bbbc041",
+      "target": "nih",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed7/fixmatch/bbbc041_to_nih_10pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 10,
+      "seed": 7,
+      "source": "bbbc041",
+      "target": "plasmocount",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed7/fixmatch/bbbc041_to_plasmocount_10pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 10,
+      "seed": 7,
+      "source": "plasmocount",
+      "target": "iml",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed7/fixmatch/plasmocount_to_iml_10pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 10,
+      "seed": 7,
+      "source": "plasmocount",
+      "target": "nih",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed7/fixmatch/plasmocount_to_nih_10pct.npz"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "budget": 10,
+      "seed": 7,
+      "source": "plasmocount",
+      "target": "bbbc041",
+      "issue": "No image IDs in legacy NPZ: /run/media/joel/New Volume/experiences/resnet18_fixmatch_sham_v1.0.0/crossdomain_results/scores/seed7/fixmatch/plasmocount_to_bbbc041_10pct.npz"
+    }
+  ],
+  "notes": [
+    "Corrected NIH transfers use cuDNN benchmark=True; ConvNeXt 1/10% transfers use False.",
+    "Legacy order does not independently establish image identity or checkpoint per prediction.",
+    "Supervised 100% references use separate inputs and are not used in the paired contrasts."
+  ]
+}

@@ -1,0 +1,11 @@
+# Recorded with Python 3.12.9 and CUDA 12.1 wheels.
+--extra-index-url https://download.pytorch.org/whl/cu121
+numpy==2.4.4
+pandas==3.0.5
+scipy==1.18.0
+scikit-learn==1.9.0
+matplotlib==3.11.1
+pillow==12.2.0
+grad-cam==1.5.5
+torch==2.5.1+cu121
+torchvision==0.20.1+cu121

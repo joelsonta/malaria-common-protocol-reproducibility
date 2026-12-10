@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "pair": "bbbc041 seed314 budget1%",
+  "n_arms": 2,
+  "initial_state_sha256": "56a6521f83dc633497736fa18b067c8a77e85980f3787280c30214f17551d54d",
+  "phase1_adam_steps_each": 165,
+  "phase2_adam_steps_each": 31960,
+  "losses_finite": true,
+  "paired_val_test_ids": 33850,
+  "effects_fixmatch_minus_sham": {
+    "auc": 0.002492745592674206,
+    "ap": 0.01670065848994795,
+    "f1_zeroshot": 0.019767173812817007
+  },
+  "gpu_seconds_cuda_events_total": 9191.30546484375,
+  "wall_seconds_total": 9192.995079026034
+}

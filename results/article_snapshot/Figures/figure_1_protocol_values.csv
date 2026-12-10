@@ -1,0 +1,11 @@
+stage,description
+Frozen splits,"Four datasets • five seeds
+Binary labels • training label budgets"
+Architectures,"ResNet-18: head + layer3 and layer4
+ConvNeXt-Tiny: head + features 5, 6 and 7"
+Common training,"BF16 • Adam • 5 head-only + 20 fine-tuning epochs
+Same number of Adam steps within each pair"
+Paired arms,"FixMatch: supervised + pseudo-label loss
+Sham: same supervised branch, zero pseudo-label loss"
+Evaluation,"In-domain: held-out source test
+Transfer: three held-out target tests per source"

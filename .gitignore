@@ -1,0 +1,23 @@
+# Data, model weights, live runs and local environments
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.npz
+**/images/
+**/runs/
+**/pairs/
+**/outputs/
+**/results/scores/
+**/workspaces/*/data_processed/
+**/workspaces/*/training/runs_*/
+**/workspaces/*/training/runs_sham_fixmatch/
+*.log
+*.exit
+*.status
+.venv/
+__pycache__/
+*.pyc
+*.zip
+*.tar
+*.tar.gz

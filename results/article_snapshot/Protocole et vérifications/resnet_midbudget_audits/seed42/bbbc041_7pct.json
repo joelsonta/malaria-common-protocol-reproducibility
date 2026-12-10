@@ -1,0 +1,29 @@
+{
+  "arms": {
+    "fixmatch": {
+      "checkpoint_sha256": "f6101abdbc4f11ab38b2c50326c9de7f1b83ff482850b399a5af6484c1c665e0",
+      "phase1_adam_steps": 1110,
+      "phase2_adam_steps": 29420,
+      "prediction_rows": 34898,
+      "predictions_identified_sha256": "bbc8fc19850313c4b839b66f0e958cd07071f1a4076e77d02523e0daaa288ecb",
+      "raw_scores_sha256": "0e293039866e97da1cfd205efecb4886e2648f01f876665bb6ecea0e9d012dac",
+      "run_summary_sha256": "56418679907d103a579ba22f2f58eaabc49701daa4ad9b9319f61aba402b17f9"
+    },
+    "sham": {
+      "checkpoint_sha256": "44cb70ff6c2775de6c1027e782e3281a2a846391d06a72ff6e6f220807ce1d0c",
+      "phase1_adam_steps": 1110,
+      "phase2_adam_steps": 29420,
+      "prediction_rows": 34898,
+      "predictions_identified_sha256": "afde63e2b906f26ede9bd8e8780f6e5ac35a2cfc40a6ed509b76ce6951e27428",
+      "raw_scores_sha256": "192a8f5589fc1c1f3bc821ae502deb71f9c7f14d58a136647cd6799a8e04cbdd",
+      "run_summary_sha256": "3c94a69a37f0e92164f01ffe42d41bc5f64ee0157cd0984cfd8454154c5f3866"
+    }
+  },
+  "budget_pct": 7,
+  "dataset": "bbbc041",
+  "protocol_sha256": "ff3d9b0c2c1d4ea2f735bea3252a0d2bb14dd289e08ff29675429457c2d73c34",
+  "release_manifest_sha256": "e4588ec35dd85310152376c28d71c4c2a6f0116a27d55120cc7046719a7c1dbc",
+  "seed": 42,
+  "split_sha256": "5d600419519d08d92cbacd35c95cb4154c21651079a48e80c324bee489adf90b",
+  "status": "PASS"
+}

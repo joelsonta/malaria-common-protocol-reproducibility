@@ -1,0 +1,3 @@
+[submodule "malaria_ssl_budget_matched_reproducibility-v1.0.0"]
+	path = malaria_ssl_budget_matched_reproducibility-v1.0.0
+	url = https://github.com/joelsonta/malaria_ssl_budget_matched_reproducibility.git

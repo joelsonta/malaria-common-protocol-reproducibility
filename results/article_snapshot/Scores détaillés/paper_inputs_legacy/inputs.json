@@ -1,0 +1,30 @@
+{
+  "release": "/run/media/joel/New Volume/experiences/malaria_ssl_budget_matched_reproducibility-v1.0.0",
+  "protocol": "/run/media/joel/New Volume/experiences/convnext_resnet_matched_pilot_2026-11-28/PROTOCOL_2026-11-28.md",
+  "inputs": [
+    {
+      "architecture": "convnext_tiny",
+      "context": "in_domain",
+      "results": "convnext_tiny_in_domain.csv",
+      "metadata": "convnext_tiny_in_domain_metadata.csv"
+    },
+    {
+      "architecture": "convnext_tiny",
+      "context": "transfer",
+      "results": "convnext_tiny_transfer.csv",
+      "metadata": "convnext_tiny_transfer_metadata.csv"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "in_domain",
+      "results": "resnet18_in_domain.csv",
+      "metadata": "resnet18_in_domain_metadata.csv"
+    },
+    {
+      "architecture": "resnet18",
+      "context": "transfer",
+      "results": "resnet18_transfer.csv",
+      "metadata": "resnet18_transfer_metadata.csv"
+    }
+  ]
+}

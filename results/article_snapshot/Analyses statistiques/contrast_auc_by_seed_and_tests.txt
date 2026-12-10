@@ -1,0 +1,24 @@
+Différence positive = gain FixMatch − sham plus grand sur ResNet-18.
+Le contraste AUC est prévu dans la famille secondaire B du 28 novembre.
+Holm sur les deux budgets AUC est une analyse exploratoire de cette sous-famille.
+La famille B préspécifiée comprend quatre tests : AUC et AP aux deux budgets.
+
+Budget 1 %
+seed  effet_ResNet  effet_ConvNeXt  différence_ResNet_moins_ConvNeXt
+  42  +0.059886      -0.004491        +0.064378
+2024  +0.032951      +0.007114        +0.025836
+ 123  +0.049139      +0.008847        +0.040292
+ 314  +0.033712      -0.020484        +0.054196
+   7  +0.049863      -0.005584        +0.055447
+
+Budget 10 %
+seed  effet_ResNet  effet_ConvNeXt  différence_ResNet_moins_ConvNeXt
+  42  +0.037592      -0.001689        +0.039281
+2024  +0.033716      +0.000519        +0.033197
+ 123  +0.012121      +0.013137        -0.001016
+ 314  +0.049694      +0.015599        +0.034095
+   7  +0.065896      -0.002462        +0.068358
+
+IC 95 % non ajustés ; test t bilatéral à un échantillon contre zéro ; Holm sur deux p.
+1% : moyenne=+0.048030, IC95%=[+0.029274, +0.066786], t=+7.109806, ddl=4, p_brute=0.0020678, p_Holm=0.00413561
+10% : moyenne=+0.034783, IC95%=[+0.004166, +0.065400], t=+3.154215, ddl=4, p_brute=0.0343745, p_Holm=0.0343745

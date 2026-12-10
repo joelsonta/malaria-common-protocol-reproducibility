@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+"""Verify the new code bundle and the pinned original v1.0.0 release."""
+from __future__ import annotations
+
+import hashlib
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+RELEASE = ROOT / "malaria_ssl_budget_matched_reproducibility-v1.0.0"
+RELEASE_COMMIT = "0e3a83d0fa5db71fec55933c7032604a57b26812"
+
+
+def main() -> None:
+    manifest = ROOT / "SHA256SUMS.txt"
+    lines = manifest.read_text(encoding="utf-8").splitlines()
+    if not lines:
+        raise RuntimeError("Empty SHA-256 manifest")
+    for line in lines:
+        digest, rel = line.split("  ", 1)
+        path = ROOT / rel
+        if Path(rel).is_absolute() or ".." in Path(rel).parts or not path.is_file():
+            raise RuntimeError(f"Missing or unsafe path: {rel}")
+        with path.open("rb") as stream:
+            actual = hashlib.file_digest(stream, "sha256").hexdigest()
+        if actual != digest:
+            raise RuntimeError(f"SHA-256 mismatch: {rel}")
+    commit = subprocess.check_output(
+        ["git", "-C", str(RELEASE), "rev-parse", "HEAD"], text=True
+    ).strip()
+    if commit != RELEASE_COMMIT:
+        raise RuntimeError(f"Original release commit mismatch: {commit}")
+    subprocess.run(
+        [sys.executable, str(RELEASE / "scripts" / "verify_release.py")],
+        check=True,
+    )
+    print(f"Verified {len(lines)} new files and original release {commit}")
+
+
+if __name__ == "__main__":
+    main()
