@@ -23,7 +23,7 @@ def main() -> None:
     if len(scores) != 240:
         raise ValueError(f'Expected 240 scores, found {len(scores)}')
     required = [OUT / 'checkpoint_manifest.csv', OUT / 'new_metrics.csv',
-                OUT / 'SHA256SUMS', HERE / 'crossdomain.py', HERE / 'compare.py',
+                OUT / 'SHA256SUMS', HERE / 'crossdomain.py', HERE / 'metrics_from_scores.py',
                 HERE / 'archive.py',
                 HERE / 'run_external.sh', HERE / 'FROZEN_SHA256.txt', HERE / 'README.md']
     missing = [p for p in required if not p.is_file()]

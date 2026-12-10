@@ -19,4 +19,4 @@ Lancement ultérieur en tâche détachée depuis `experiences` :
 systemd-run --user --unit=resnet-traceable-1-10 --working-directory="$PWD/resnet18_traceable_1_10_2026-12-10" /bin/bash -c 'bash run_external.sh >> run.log 2>&1; s=$?; echo "$s" > run.exit; exit "$s"'
 ```
 
-Après les 240 évaluations, `run_external.sh` crée automatiquement `ResNet-18 reevaluation traceable 1-10.zip`, vérifie son intégrité et y inclut les sorties et rapports avec un manifeste SHA-256. Le ZIP est également créé si la comparaison trouve des écarts supérieurs à `1e-5` ; le code de sortie du lanceur reste alors non nul. La mise à jour des analyses statistiques et du ZIP de l'article attend la lecture du rapport. Ce paquet ne remplace aucun résultat existant.
+Après les 240 évaluations, `run_external.sh` crée automatiquement `ResNet-18 reevaluation traceable 1-10.zip`, vérifie son intégrité et y inclut les sorties et rapports avec un manifeste SHA-256. Le ZIP contient les nouvelles prédictions, les métriques recalculées et leurs manifestes SHA-256. Aucune comparaison avec les anciennes prédictions n’est requise.

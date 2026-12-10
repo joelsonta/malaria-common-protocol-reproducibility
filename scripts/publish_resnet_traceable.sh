@@ -14,6 +14,7 @@ mkdir -p "$target"
 cp -a "$source_dir/scores" "$target/"
 cp "$source_dir/checkpoint_manifest.csv" "$target/"
 python3 scripts/build_resnet_transfer_inputs.py
+git add -f raw_predictions/resnet18_1_10_false inputs/resnet18_transfer.csv inputs/resnet18_transfer_metadata.csv
 python3 scripts/update_manifest.py
-git add -f raw_predictions/resnet18_1_10_false inputs/resnet18_transfer.csv inputs/resnet18_transfer_metadata.csv SHA256SUMS.txt
+git add -A
 echo 'Review regenerated analyses, then commit and push.'

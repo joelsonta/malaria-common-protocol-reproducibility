@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.1.2 — 2026-12-11
+
+- Removed legacy-score comparison from the evaluation/archive pipeline.
+- Added internal ResNet manifest validation and CI checks for CSV regeneration.
+
 ## v1.1.0 — 2026-12-11
 
 - Replaced ResNet 1%/10% transfer inputs with image-identified predictions

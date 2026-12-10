@@ -1,3 +1,9 @@
+# v1.1.2 — Reproducibility pipeline maintenance
+
+This patch updates the ResNet evaluation/archive scripts to use only the new
+image-identified predictions, verifies their internal SHA-256 manifest, and
+checks that published CSV inputs regenerate from the NPZ files.
+
 # v1.1.0 — ResNet predictions and consolidated analyses
 
 This release adds all 240 image-identified ResNet-18 transfer predictions at

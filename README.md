@@ -4,7 +4,7 @@ This repository records the new ResNet-18 and ConvNeXt-Tiny experiments under
 the frozen BF16 common protocol. It is separate from the original ConvNeXt
 v1.0.0 publication release, which is pinned as a Git submodule.
 
-**Status:** v1.1.0 contains consolidated common-protocol results. The original FP16/early-stopping results in the submodule are
+**Status:** v1.1.2 contains consolidated common-protocol results. The original FP16/early-stopping results in the submodule are
 historical and excluded from these estimates. See
 [`REPRODUCIBILITY_STATUS.md`](REPRODUCIBILITY_STATUS.md).
 
