@@ -130,7 +130,12 @@ def main():
     savefig(fig,a.output,"figure_2_in_domain",domain[["architecture","seed","target","auc","ap","f1_zeroshot"]].rename(columns={"target":"dataset"}))
 
     # Figure 3: FixMatch minus sham AUC, five equally weighted directions then five seed units.
-    fig,ax=plt.subplots(figsize=(8,4.6)); q=tests[tests.metric.eq("auc") & tests.contrast.eq("fixmatch_minus_sham") & tests.budget_key.isin([str(b) for b in BUDGETS])]
+    fig,ax=plt.subplots(figsize=(8,4.6)); q=tests[tests.metric.eq("auc") & tests.contrast.eq("fixmatch_minus_sham") & tests.budget_key.isin([str(b) for b in BUDGETS])].copy()
+    # budget_pct is read as a string because the same column also contains
+    # the non-numeric contrast label "1_minus_10". Convert the numeric subset
+    # before reindexing with integer BUDGETS; otherwise pandas silently emits
+    # all-NaN rows and the figure's values CSV is blank.
+    q["budget_pct"] = pd.to_numeric(q["budget_pct"], errors="raise").astype(int)
     offsets={"resnet18":-.12,"convnext_tiny":.12}
     vals=[]
     for arch in NAMES:

@@ -17,7 +17,7 @@ The figure legends and cuDNN evaluation note are in `Figures/legendes.md`.
 ## Tables and detailed scores
 
 - `Tableaux/table_1_splits.csv/.tex`: exact counts from the pinned v1.0.0 split files; per-seed detail in `supplement_splits_by_seed.csv/.tex`.
-- `Tableaux/table_2_training.csv/.tex` and `supplement_adam_steps.csv/.tex`: dated training settings and existing audited Adam-step records.
+- `Tableaux/table_2_training.csv/.tex` and `supplement_adam_steps.csv/.tex`: dated training settings and 440 audited run-arm records. The table includes the 120 ConvNeXt 3/5/7 arms, rebuilt from the 60 pair-audit JSONs and checkpoint hashes cross-checked across the three target-direction metadata sidecars. Rebuild those added rows with `scripts/complete_adam_step_table.py`.
 - `Tableaux/table_3_transfer_auc.csv/.tex`: primary 1%/10% transfer estimates; five-budget estimates are in the statistical supplements.
 - `Tableaux/supplement_absolute_scores.csv/.tex`: all new per-direction metrics, including supervised 100% references.
 - `Tableaux/supplement_transfer_global.csv/.tex`: all 32 preplanned tests, raw p-values, confidence intervals and Holm-adjusted values.
