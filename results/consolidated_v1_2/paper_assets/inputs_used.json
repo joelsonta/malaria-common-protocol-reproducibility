@@ -1,0 +1,13 @@
+{
+  "prediction_sources": [
+    "raw_predictions/resnet18_1_10_false",
+    "raw_predictions/resnet18_3_5_7_false",
+    "raw_predictions/convnext_1_10",
+    "raw_predictions/convnext_3_5_7",
+    "raw_predictions/supervised_100"
+  ],
+  "validated_ssl_cells": 1200,
+  "validated_supervised_scored_cells": 160,
+  "no_historical_prediction_or_statistics_used": true,
+  "known_protocol_difference": "ConvNeXt 3/5/7 cudnn.benchmark=True; ResNet 3/5/7 False"
+}

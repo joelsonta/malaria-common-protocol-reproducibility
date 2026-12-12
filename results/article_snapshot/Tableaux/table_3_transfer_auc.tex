@@ -1,12 +1,18 @@
 \begin{tabular}{llllllllllll}
 \hline
-architecture & budget\_pct & metric & family & p\_holm & p\_holm\_secondary\_family\_b & mean & ci\_low & ci\_high & t & df & p\_raw \\
+architecture & budget\_pct & metric & fixmatch\_mean & sham\_mean & paired\_effect & ci95\_low & ci95\_high & p\_raw & p\_holm & holm\_family & n\_seeds \\
 \hline
-resnet18 & 1 & auc & Per-architecture Holm (5) & 0.00475824 & Not recorded & 0.04511 & 0.030751 & 0.0594691 & 8.72241 & 4 & 0.000951647 \\
-resnet18 & 10 & auc & Per-architecture Holm (5) & 0.0332628 & Not recorded & 0.0398038 & 0.0150721 & 0.0645354 & 4.46848 & 4 & 0.0110876 \\
-convnext\_tiny & 1 & auc & Per-architecture Holm (5) & 1 & Not recorded & -0.00291975 & -0.0175749 & 0.0117354 & -0.55315 & 4 & 0.609619 \\
-convnext\_tiny & 10 & auc & Per-architecture Holm (5) & 1 & Not recorded & 0.00502087 & -0.00571488 & 0.0157566 & 1.29848 & 4 & 0.263924 \\
-contrast & 1 & auc & Exploratory AUC-only Holm (2) & 0.00413553 & 0.00827106 & 0.0480298 & 0.0292738 & 0.0667858 & 7.10984 & 4 & 0.00206776 \\
-contrast & 10 & auc & Exploratory AUC-only Holm (2) & 0.0343744 & 0.103123 & 0.0347829 & 0.00416584 & 0.0653999 & 3.15422 & 4 & 0.0343744 \\
+resnet18 & 1 & auc & 0.9419 & 0.8968 & 0.0451 & 0.0308 & 0.0595 & 0.0010 & 0.0048 & resnet18\_primary\_m5 & 5 \\
+resnet18 & 1 & ap & 0.6703 & 0.5894 & 0.0809 & 0.0445 & 0.1172 & 0.0035 & 0.0140 & resnet18\_primary\_m5 & 5 \\
+resnet18 & 10 & auc & 0.9515 & 0.9117 & 0.0398 & 0.0151 & 0.0645 & 0.0111 & 0.0333 & resnet18\_primary\_m5 & 5 \\
+resnet18 & 10 & ap & 0.7147 & 0.6769 & 0.0377 & -0.0246 & 0.1001 & 0.1680 & 0.3359 & resnet18\_primary\_m5 & 5 \\
+convnext\_tiny & 1 & auc & 0.9545 & 0.9574 & -0.0029 & -0.0176 & 0.0117 & 0.6096 & 1.0000 & convnext\_tiny\_primary\_m5 & 5 \\
+convnext\_tiny & 1 & ap & 0.7078 & 0.7039 & 0.0040 & -0.0374 & 0.0453 & 0.8036 & 1.0000 & convnext\_tiny\_primary\_m5 & 5 \\
+convnext\_tiny & 10 & auc & 0.9635 & 0.9585 & 0.0050 & -0.0057 & 0.0158 & 0.2639 & 1.0000 & convnext\_tiny\_primary\_m5 & 5 \\
+convnext\_tiny & 10 & ap & 0.7349 & 0.7214 & 0.0135 & -0.0241 & 0.0511 & 0.3751 & 1.0000 & convnext\_tiny\_primary\_m5 & 5 \\
+convnext\_tiny\_minus\_resnet18 & 1 & auc & Not available & Not available & -0.0480 & -0.0668 & -0.0293 & 0.0021 & 0.0083 & architecture\_primary\_m4 & 5 \\
+convnext\_tiny\_minus\_resnet18 & 1 & ap & Not available & Not available & -0.0769 & -0.1453 & -0.0085 & 0.0355 & 0.1031 & architecture\_primary\_m4 & 5 \\
+convnext\_tiny\_minus\_resnet18 & 10 & auc & Not available & Not available & -0.0348 & -0.0654 & -0.0042 & 0.0344 & 0.1031 & architecture\_primary\_m4 & 5 \\
+convnext\_tiny\_minus\_resnet18 & 10 & ap & Not available & Not available & -0.0243 & -0.1116 & 0.0631 & 0.4836 & 0.4836 & architecture\_primary\_m4 & 5 \\
 \hline
 \end{tabular}

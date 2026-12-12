@@ -38,57 +38,45 @@ def main() -> None:
     ).strip()
     if commit != RELEASE_COMMIT:
         raise RuntimeError(f"Original release commit mismatch: {commit}")
-    expected = {
-        "convnext_1_10/scores": ("*.csv.gz", 240),
-        "convnext_3_5_7/scores": ("*.csv.gz", 360),
-        "supervised_100": ("*.npz", 200),
+    sources = {
+        "resnet18_1_10_false": ("scores", "*.npz", 240),
+        "resnet18_3_5_7_false": ("scores", "*.npz", 360),
+        "convnext_1_10": ("scores", "*.csv.gz", 240),
+        "convnext_3_5_7": ("scores", "*.csv.gz", 360),
+        "supervised_100": (".", "*.npz", 200),
     }
-    for folder, (pattern, count) in expected.items():
-        actual = len(list((ROOT / "raw_predictions" / folder).rglob(pattern)))
+    total = 0
+    for name, (subdir, pattern, count) in sources.items():
+        folder = ROOT / "raw_predictions" / name
+        actual = len(list((folder / subdir).rglob(pattern))) if subdir != "." else len(list(folder.rglob(pattern)))
         if actual != count:
-            raise RuntimeError(f"{folder}: expected {count} {pattern}, found {actual}")
-    resnet = ROOT / "raw_predictions" / "resnet18_1_10_traceable"
-    if not resnet.exists():
-        resnet = ROOT / "raw_predictions" / "resnet18_1_10_false"
-    if resnet.exists():
-        actual = len(list((resnet / "scores").rglob("*.npz")))
-        if actual != 240:
-            raise RuntimeError(f"ResNet traceable scores: expected 240, found {actual}")
-    resnet_manifest = ROOT / "raw_predictions" / "resnet18_1_10_false" / "SHA256SUMS"
-    for line in resnet_manifest.read_text().splitlines():
-        digest, rel = line.split("  ", 1)
-        file = resnet_manifest.parent / rel
-        if not file.is_file():
-            raise RuntimeError(f"Missing internal ResNet artifact: {rel}")
-        with file.open("rb") as stream:
-            if hashlib.file_digest(stream, "sha256").hexdigest() != digest:
-                raise RuntimeError(f"ResNet internal SHA-256 mismatch: {rel}")
-    midbudget = ROOT / "raw_predictions" / "resnet18_3_5_7_false"
-    mid_scores = midbudget / "scores"
-    mid_count = len(list(mid_scores.rglob("*.npz")))
-    if mid_count != 360:
-        raise RuntimeError(f"ResNet 3/5/7 traceable scores: expected 360, found {mid_count}")
-    mid_manifest = midbudget / "SHA256SUMS"
-    listed = set()
-    for line in mid_manifest.read_text(encoding="utf-8").splitlines():
-        digest, rel = line.split("  ", 1)
-        rel_path = Path(rel)
-        if rel_path.is_absolute() or ".." in rel_path.parts or rel in listed:
-            raise RuntimeError(f"Unsafe or duplicate ResNet midbudget manifest path: {rel}")
-        listed.add(rel)
-        file = midbudget / rel_path
-        if not file.is_file():
-            raise RuntimeError(f"Missing ResNet midbudget artifact: {rel}")
-        with file.open("rb") as stream:
-            if hashlib.file_digest(stream, "sha256").hexdigest() != digest:
-                raise RuntimeError(f"ResNet midbudget SHA-256 mismatch: {rel}")
-    actual_mid = {f.relative_to(midbudget).as_posix() for f in midbudget.rglob("*") if f.is_file() and f.name != "SHA256SUMS"}
-    if listed != actual_mid:
-        raise RuntimeError(f"ResNet midbudget manifest coverage mismatch: missing={len(actual_mid-listed)}, stale={len(listed-actual_mid)}")
+            raise RuntimeError(f"{name}: expected {count} predictions, found {actual}")
+        total += actual
+        manifest = folder / "SHA256SUMS"
+        listed = set()
+        for line in manifest.read_text(encoding="utf-8").splitlines():
+            digest, rel = line.split("  ", 1)
+            rel_path = Path(rel)
+            if rel_path.is_absolute() or ".." in rel_path.parts or rel in listed:
+                raise RuntimeError(f"{name}: unsafe/duplicate internal-manifest path: {rel}")
+            listed.add(rel)
+            file = folder / rel_path
+            if not file.is_file():
+                raise RuntimeError(f"{name}: missing internal artifact: {rel}")
+            with file.open("rb") as stream:
+                if hashlib.file_digest(stream, "sha256").hexdigest() != digest:
+                    raise RuntimeError(f"{name}: internal SHA-256 mismatch: {rel}")
+        actual_files = {f.relative_to(folder).as_posix() for f in folder.rglob("*")
+                        if f.is_file() and f.name != "SHA256SUMS"}
+        if listed != actual_files:
+            raise RuntimeError(f"{name}: internal-manifest coverage mismatch: missing={len(actual_files-listed)}, stale={len(listed-actual_files)}")
+    if total != 1400:
+        raise RuntimeError(f"Expected exactly 1,400 authorized prediction files, found {total}")
     subprocess.run(
         [sys.executable, str(RELEASE / "scripts" / "verify_release.py")],
         check=True,
     )
+    subprocess.run([sys.executable, str(ROOT / "scripts" / "consolidate_authorized_outputs.py"), "--verify-only"], check=True)
     print(f"Verified {len(lines)} new files and original release {commit}")
 
 

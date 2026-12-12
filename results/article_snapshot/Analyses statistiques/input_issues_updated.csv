@@ -1,4 +1,0 @@
-issue
-Some historical ResNet scores were checked by label order. Image IDs are unavailable in those archives.
-Corrected NIH ResNet transfer used cuDNN benchmark=True. ConvNeXt 1% and 10% transfer used False.
-Secondary Holm family B contains AUC and AP at both budgets. The AUC-only Holm correction is exploratory.

@@ -1,0 +1,11 @@
+architecture,budget_pct,mean,ci95_low,ci95_high,family,p_holm
+resnet18,1,,,,,
+resnet18,3,,,,,
+resnet18,5,,,,,
+resnet18,7,,,,,
+resnet18,10,,,,,
+convnext_tiny,1,,,,,
+convnext_tiny,3,,,,,
+convnext_tiny,5,,,,,
+convnext_tiny,7,,,,,
+convnext_tiny,10,,,,,

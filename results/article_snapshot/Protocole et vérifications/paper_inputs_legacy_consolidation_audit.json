@@ -1,9 +1,0 @@
-{
-  "legacy_order_allowed": true,
-  "omitted_pairs": [],
-  "notes": [
-    "Corrected NIH transfers use cuDNN benchmark=True; ConvNeXt 1/10% transfers use False.",
-    "Legacy order does not independently establish image identity or checkpoint per prediction.",
-    "Supervised 100% references use separate inputs and are not used in the paired contrasts."
-  ]
-}

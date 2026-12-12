@@ -1,28 +1,38 @@
-\begin{tabular}{llllllllllll}
+\begin{tabular}{lllllllllllllll}
 \hline
-architecture & budget\_pct & metric & family & p\_holm & p\_holm\_secondary\_family\_b & mean & ci\_low & ci\_high & t & df & p\_raw \\
+family & architecture & contrast & budget\_pct & metric & n\_seeds & mean & ci95\_low & ci95\_high & t & df & p\_raw & p\_holm & holm\_m & budget\_key \\
 \hline
-resnet18 & 1 & auc & Per-architecture Holm (5) & 0.00475824 & Not recorded & 0.04511 & 0.030751 & 0.0594691 & 8.72241 & 4 & 0.000951647 \\
-resnet18 & 1 & ap & Per-architecture Holm (5) & 0.0140102 & Not recorded & 0.0808544 & 0.0444742 & 0.117235 & 6.1706 & 4 & 0.00350256 \\
-resnet18 & 1 & f1\_zeroshot & Descriptive & Not recorded & Not recorded & 0.0105916 & -0.037094 & 0.0582773 & 0.616686 & 4 & 0.57081 \\
-resnet18 & 1 & f1\_recal & Descriptive & Not recorded & Not recorded & 0.0575736 & 0.0205044 & 0.0946428 & 4.3122 & 4 & 0.0125242 \\
-resnet18 & 10 & auc & Per-architecture Holm (5) & 0.0332628 & Not recorded & 0.0398038 & 0.0150721 & 0.0645354 & 4.46848 & 4 & 0.0110876 \\
-resnet18 & 10 & ap & Per-architecture Holm (5) & 0.335935 & Not recorded & 0.0377485 & -0.0245824 & 0.100079 & 1.68146 & 4 & 0.167968 \\
-resnet18 & 10 & f1\_zeroshot & Descriptive & Not recorded & Not recorded & 0.0754007 & 0.033141 & 0.11766 & 4.9538 & 4 & 0.00774022 \\
-resnet18 & 10 & f1\_recal & Descriptive & Not recorded & Not recorded & 0.0355416 & -0.014173 & 0.0852563 & 1.98492 & 4 & 0.118135 \\
-convnext\_tiny & 1 & auc & Per-architecture Holm (5) & 1 & Not recorded & -0.00291975 & -0.0175749 & 0.0117354 & -0.55315 & 4 & 0.609619 \\
-convnext\_tiny & 1 & ap & Per-architecture Holm (5) & 1 & Not recorded & 0.0039584 & -0.0374109 & 0.0453277 & 0.265663 & 4 & 0.803629 \\
-convnext\_tiny & 1 & f1\_zeroshot & Descriptive & Not recorded & Not recorded & -0.0250244 & -0.0505209 & 0.000471962 & -2.72505 & 4 & 0.0527114 \\
-convnext\_tiny & 1 & f1\_recal & Descriptive & Not recorded & Not recorded & -0.00416798 & -0.0344929 & 0.0261569 & -0.381606 & 4 & 0.722159 \\
-convnext\_tiny & 10 & auc & Per-architecture Holm (5) & 1 & Not recorded & 0.00502087 & -0.00571488 & 0.0157566 & 1.29848 & 4 & 0.263924 \\
-convnext\_tiny & 10 & ap & Per-architecture Holm (5) & 1 & Not recorded & 0.0134899 & -0.024073 & 0.0510528 & 0.997101 & 4 & 0.375147 \\
-convnext\_tiny & 10 & f1\_zeroshot & Descriptive & Not recorded & Not recorded & -0.00926304 & -0.0788542 & 0.0603281 & -0.369563 & 4 & 0.730441 \\
-convnext\_tiny & 10 & f1\_recal & Descriptive & Not recorded & Not recorded & 0.0121785 & -0.021823 & 0.04618 & 0.994456 & 4 & 0.376288 \\
-resnet18 & 1 minus 10 & auc & Per-architecture Holm (5) & 0.64241 & Not recorded & 0.00530628 & -0.024075 & 0.0346876 & 0.501427 & 4 & 0.64241 \\
-convnext\_tiny & 1 minus 10 & auc & Per-architecture Holm (5) & 1 & Not recorded & -0.00794061 & -0.0282126 & 0.0123314 & -1.08754 & 4 & 0.337941 \\
-contrast & 1 & auc & Exploratory AUC-only Holm (2) & 0.00413553 & 0.00827106 & 0.0480298 & 0.0292738 & 0.0667858 & 7.10984 & 4 & 0.00206776 \\
-contrast & 1 & ap & Secondary family B & Not recorded & 0.103123 & 0.076896 & 0.00850592 & 0.145286 & 3.12176 & 4 & 0.0354662 \\
-contrast & 10 & auc & Exploratory AUC-only Holm (2) & 0.0343744 & 0.103123 & 0.0347829 & 0.00416584 & 0.0653999 & 3.15422 & 4 & 0.0343744 \\
-contrast & 10 & ap & Secondary family B & Not recorded & 0.483594 & 0.0242585 & -0.0630715 & 0.111589 & 0.771241 & 4 & 0.483594 \\
+resnet18\_primary\_m5 & resnet18 & fixmatch\_minus\_sham & 1 & auc & 5 & 0.0451 & 0.0308 & 0.0595 & 8.7224 & 4 & 0.0010 & 0.0048 & 5 & 1 \\
+resnet18\_primary\_m5 & resnet18 & fixmatch\_minus\_sham & 1 & ap & 5 & 0.0809 & 0.0445 & 0.1172 & 6.1706 & 4 & 0.0035 & 0.0140 & 5 & 1 \\
+resnet18\_primary\_m5 & resnet18 & fixmatch\_minus\_sham & 10 & auc & 5 & 0.0398 & 0.0151 & 0.0645 & 4.4685 & 4 & 0.0111 & 0.0333 & 5 & 10 \\
+resnet18\_primary\_m5 & resnet18 & fixmatch\_minus\_sham & 10 & ap & 5 & 0.0377 & -0.0246 & 0.1001 & 1.6815 & 4 & 0.1680 & 0.3359 & 5 & 10 \\
+resnet18\_primary\_m5 & resnet18 & effect\_1pct\_minus\_10pct & 1\_minus\_10 & auc & 5 & 0.0053 & -0.0241 & 0.0347 & 0.5014 & 4 & 0.6424 & 0.6424 & 5 & 1\_minus\_10 \\
+resnet18\_midbudget\_m6 & resnet18 & fixmatch\_minus\_sham & 3 & auc & 5 & 0.0244 & 0.0021 & 0.0468 & 3.0339 & 4 & 0.0386 & 0.1545 & 6 & 3 \\
+resnet18\_midbudget\_m6 & resnet18 & fixmatch\_minus\_sham & 3 & ap & 5 & 0.0431 & -0.0141 & 0.1003 & 2.0941 & 4 & 0.1044 & 0.3131 & 6 & 3 \\
+resnet18\_midbudget\_m6 & resnet18 & fixmatch\_minus\_sham & 5 & auc & 5 & 0.0347 & 0.0166 & 0.0527 & 5.3374 & 4 & 0.0059 & 0.0297 & 6 & 5 \\
+resnet18\_midbudget\_m6 & resnet18 & fixmatch\_minus\_sham & 5 & ap & 5 & 0.0155 & -0.0274 & 0.0585 & 1.0042 & 4 & 0.3721 & 0.3721 & 6 & 5 \\
+resnet18\_midbudget\_m6 & resnet18 & fixmatch\_minus\_sham & 7 & auc & 5 & 0.0381 & 0.0246 & 0.0516 & 7.8276 & 4 & 0.0014 & 0.0086 & 6 & 7 \\
+resnet18\_midbudget\_m6 & resnet18 & fixmatch\_minus\_sham & 7 & ap & 5 & 0.0249 & -0.0110 & 0.0609 & 1.9249 & 4 & 0.1265 & 0.3131 & 6 & 7 \\
+convnext\_tiny\_primary\_m5 & convnext\_tiny & fixmatch\_minus\_sham & 1 & auc & 5 & -0.0029 & -0.0176 & 0.0117 & -0.5532 & 4 & 0.6096 & 1.0000 & 5 & 1 \\
+convnext\_tiny\_primary\_m5 & convnext\_tiny & fixmatch\_minus\_sham & 1 & ap & 5 & 0.0040 & -0.0374 & 0.0453 & 0.2657 & 4 & 0.8036 & 1.0000 & 5 & 1 \\
+convnext\_tiny\_primary\_m5 & convnext\_tiny & fixmatch\_minus\_sham & 10 & auc & 5 & 0.0050 & -0.0057 & 0.0158 & 1.2985 & 4 & 0.2639 & 1.0000 & 5 & 10 \\
+convnext\_tiny\_primary\_m5 & convnext\_tiny & fixmatch\_minus\_sham & 10 & ap & 5 & 0.0135 & -0.0241 & 0.0511 & 0.9971 & 4 & 0.3751 & 1.0000 & 5 & 10 \\
+convnext\_tiny\_primary\_m5 & convnext\_tiny & effect\_1pct\_minus\_10pct & 1\_minus\_10 & auc & 5 & -0.0079 & -0.0282 & 0.0123 & -1.0875 & 4 & 0.3379 & 1.0000 & 5 & 1\_minus\_10 \\
+convnext\_tiny\_midbudget\_m6 & convnext\_tiny & fixmatch\_minus\_sham & 3 & auc & 5 & -0.0075 & -0.0218 & 0.0069 & -1.4416 & 4 & 0.2229 & 1.0000 & 6 & 3 \\
+convnext\_tiny\_midbudget\_m6 & convnext\_tiny & fixmatch\_minus\_sham & 3 & ap & 5 & -0.0373 & -0.0854 & 0.0107 & -2.1581 & 4 & 0.0971 & 0.5826 & 6 & 3 \\
+convnext\_tiny\_midbudget\_m6 & convnext\_tiny & fixmatch\_minus\_sham & 5 & auc & 5 & -0.0007 & -0.0136 & 0.0122 & -0.1443 & 4 & 0.8923 & 1.0000 & 6 & 5 \\
+convnext\_tiny\_midbudget\_m6 & convnext\_tiny & fixmatch\_minus\_sham & 5 & ap & 5 & -0.0089 & -0.0442 & 0.0264 & -0.7035 & 4 & 0.5206 & 1.0000 & 6 & 5 \\
+convnext\_tiny\_midbudget\_m6 & convnext\_tiny & fixmatch\_minus\_sham & 7 & auc & 5 & 0.0022 & -0.0059 & 0.0102 & 0.7452 & 4 & 0.4976 & 1.0000 & 6 & 7 \\
+convnext\_tiny\_midbudget\_m6 & convnext\_tiny & fixmatch\_minus\_sham & 7 & ap & 5 & -0.0129 & -0.0467 & 0.0208 & -1.0655 & 4 & 0.3467 & 1.0000 & 6 & 7 \\
+architecture\_primary\_m4 & convnext\_tiny\_minus\_resnet18 & difference\_of\_fixmatch\_minus\_sham & 1 & auc & 5 & -0.0480 & -0.0668 & -0.0293 & -7.1098 & 4 & 0.0021 & 0.0083 & 4 & 1 \\
+architecture\_primary\_m4 & convnext\_tiny\_minus\_resnet18 & difference\_of\_fixmatch\_minus\_sham & 1 & ap & 5 & -0.0769 & -0.1453 & -0.0085 & -3.1218 & 4 & 0.0355 & 0.1031 & 4 & 1 \\
+architecture\_primary\_m4 & convnext\_tiny\_minus\_resnet18 & difference\_of\_fixmatch\_minus\_sham & 10 & auc & 5 & -0.0348 & -0.0654 & -0.0042 & -3.1542 & 4 & 0.0344 & 0.1031 & 4 & 10 \\
+architecture\_primary\_m4 & convnext\_tiny\_minus\_resnet18 & difference\_of\_fixmatch\_minus\_sham & 10 & ap & 5 & -0.0243 & -0.1116 & 0.0631 & -0.7712 & 4 & 0.4836 & 0.4836 & 4 & 10 \\
+architecture\_midbudget\_m6 & convnext\_tiny\_minus\_resnet18 & difference\_of\_fixmatch\_minus\_sham & 3 & auc & 5 & -0.0319 & -0.0549 & -0.0089 & -3.8435 & 4 & 0.0184 & 0.0672 & 6 & 3 \\
+architecture\_midbudget\_m6 & convnext\_tiny\_minus\_resnet18 & difference\_of\_fixmatch\_minus\_sham & 3 & ap & 5 & -0.0805 & -0.1217 & -0.0392 & -5.4211 & 4 & 0.0056 & 0.0281 & 6 & 3 \\
+architecture\_midbudget\_m6 & convnext\_tiny\_minus\_resnet18 & difference\_of\_fixmatch\_minus\_sham & 5 & auc & 5 & -0.0354 & -0.0602 & -0.0105 & -3.9516 & 4 & 0.0168 & 0.0672 & 6 & 5 \\
+architecture\_midbudget\_m6 & convnext\_tiny\_minus\_resnet18 & difference\_of\_fixmatch\_minus\_sham & 5 & ap & 5 & -0.0245 & -0.0684 & 0.0195 & -1.5471 & 4 & 0.1967 & 0.2470 & 6 & 5 \\
+architecture\_midbudget\_m6 & convnext\_tiny\_minus\_resnet18 & difference\_of\_fixmatch\_minus\_sham & 7 & auc & 5 & -0.0359 & -0.0490 & -0.0229 & -7.6548 & 4 & 0.0016 & 0.0094 & 6 & 7 \\
+architecture\_midbudget\_m6 & convnext\_tiny\_minus\_resnet18 & difference\_of\_fixmatch\_minus\_sham & 7 & ap & 5 & -0.0379 & -0.0919 & 0.0162 & -1.9461 & 4 & 0.1235 & 0.2470 & 6 & 7 \\
 \hline
 \end{tabular}

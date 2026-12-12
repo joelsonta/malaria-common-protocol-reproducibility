@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "verified_resnet_checkpoints": 200,
+  "verified_convnext_checkpoints": 200,
+  "resnet_nih_corrected_weighted_checkpoints": 50,
+  "weights_committed": false,
+  "hash": "SHA-256",
+  "scope": "local files matched to manifests/metadata; weights are not copied to Git"
+}

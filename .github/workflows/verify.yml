@@ -13,16 +13,24 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Verify bundle and manifests
-        run: python3 scripts/verify_bundle.py
       - name: Install analysis dependencies
         run: python3 -m pip install -r environment/requirements-analysis.txt
-      - name: Rebuild ResNet CSV inputs from published NPZ and compare
+      - name: Verify tracked and internal manifests, release pin and all 1,400 prediction files
+        run: python3 scripts/verify_bundle.py
+      - name: Recompute five-budget scores, splits, IDs and statistical families
+        run: python3 scripts/consolidate_authorized_outputs.py --output /tmp/consolidated_v1_2
+      - name: Compare recomputed outputs with the published consolidation
         run: |
-          python3 scripts/build_resnet_transfer_inputs.py --output-dir /tmp/resnet-inputs
-          cmp inputs/resnet18_transfer.csv /tmp/resnet-inputs/resnet18_transfer.csv
-          cmp inputs/resnet18_transfer_metadata.csv /tmp/resnet-inputs/resnet18_transfer_metadata.csv
-      - name: Recompute and verify ResNet 3/5/7 transfer analysis from NPZs
-        run: python3 scripts/recompute_resnet_3_5_7.py --verify-published
-      - name: Regenerate figures and tables
-        run: python3 build_fixmatch_paper.py --config inputs/inputs.json --output reproduced_article
+          for file in transfer_scores_all_budgets.csv supervised_100_scores.csv fixmatch_sham_direction_effects.csv fixmatch_sham_seed_effects.csv fixmatch_sham_f1_effects.csv architecture_contrast_seed_effects.csv statistical_tests.csv validation.json; do
+            cmp "results/consolidated_v1_2/$file" "/tmp/consolidated_v1_2/$file"
+          done
+      - name: Rebuild published input CSVs and metadata
+        run: |
+          python3 scripts/export_consolidated_inputs.py --output-dir /tmp/consolidated_inputs
+          for file in inputs.json resnet18_transfer.csv resnet18_transfer_metadata.csv convnext_tiny_transfer.csv convnext_tiny_transfer_metadata.csv resnet_100pct_transfer_metrics.csv resnet18_100pct_transfer_metadata.csv resnet_100pct_in_domain_metrics.csv resnet18_100pct_in_domain_metadata.csv convnext_100pct_transfer_metrics.csv convnext_tiny_100pct_transfer_metadata.csv convnext_100pct_in_domain_metrics.csv convnext_tiny_100pct_in_domain_metadata.csv; do
+            cmp "inputs/$file" "/tmp/consolidated_inputs/$file"
+          done
+      - name: Rebuild figures, values and tables
+        run: |
+          python3 scripts/build_consolidated_paper.py --config inputs/inputs.json --output /tmp/paper_assets
+          diff -qr results/consolidated_v1_2/paper_assets /tmp/paper_assets

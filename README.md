@@ -1,97 +1,69 @@
-# Malaria cell classification: common protocol reproducibility
+# Malaria cell classification: common-protocol reproducibility
 
-This repository records the new ResNet-18 and ConvNeXt-Tiny experiments under
-the frozen BF16 common protocol. It is separate from the original ConvNeXt
-v1.0.0 publication release, which is pinned as a Git submodule.
+This repository contains the image-level predictions and reproducible analyses for ResNet-18 and ConvNeXt-Tiny. The original v1.0.0 study release is pinned as a Git submodule for split and protocol provenance; its FP16/early-stopping results are excluded from all current analyses.
 
-**Status:** v1.1.3 contains consolidated common-protocol results. The original FP16/early-stopping results in the submodule are
-historical and excluded from these estimates. See
-[`REPRODUCIBILITY_STATUS.md`](REPRODUCIBILITY_STATUS.md).
+**Current bundle:** v1.2.0. Consolidated transfer results cover 1%, 3%, 5%, 7% and 10%. Analyses use only the five authorized prediction directories listed below. No training or model inference is needed to rebuild the statistics and article assets.
 
-The current ResNet transfer outputs and recomputed statistics use the new
-predictions evaluated with `cudnn.benchmark=False`, matching ConvNeXt. Previous
-ResNet statistical exports are excluded. The planned architecture comparison
-uses Holm across four AUC/AP tests; an AUC-only two-test correction is
-exploratory.
+## Study design
 
-## Study contract
+- Datasets: IML, NIH, BBBC041 and PlasmoCount; seeds 42, 2024, 123, 314 and 7.
+- Labels are filtered to `{0,1}`; infected is the positive class. Evaluation uses the frozen release splits and 12 directed source-to-target transfers.
+- Each semi-supervised cell has FixMatch and sham arms. The statistical unit is seed; the 12 directions have equal weight within each seed.
+- The dated plans define separate Holm families for the 1%/10% primary comparisons and for the 3%/5%/7% extension. See `protocol/` and `results/consolidated_v1_2/statistical_report.md`.
+- Zero-shot F1 at 1% is secondary and pre-specified, without multiplicity adjustment; other F1 summaries are descriptive/exploratory and are kept outside the frozen Holm families.
 
-- Four datasets: IML, NIH, BBBC041 and PlasmoCount; five seeds: 7, 42, 123,
-  314 and 2024.
-- Binary labels 0/1 and the exact v1.0.0 split assignments.
-- FixMatch and sham at 1%, 3%, 5%, 7% and 10% labels, with matched Adam update
-  counts per pair. The 100% runs are supervised references, not FixMatch pairs.
-- BF16 without GradScaler, five head-only epochs plus 20 fixed phase-two
-  epochs, source-validation checkpoint selection. See the dated protocols for
-  the remaining settings and documented architecture-specific adaptations.
-- The original ConvNeXt FP16/early-stopping outputs are kept in the pinned
-  submodule for provenance; they do not count as common-protocol results.
+## Authorized prediction sources
 
-## Contents
+| Directory | Predictions | Format |
+|---|---:|---|
+| `raw_predictions/resnet18_1_10_false/` | 240 | NPZ |
+| `raw_predictions/resnet18_3_5_7_false/` | 360 | NPZ |
+| `raw_predictions/convnext_1_10/` | 240 | compressed CSV plus JSON sidecars |
+| `raw_predictions/convnext_3_5_7/` | 360 | compressed CSV plus JSON sidecars |
+| `raw_predictions/supervised_100/` | 200 | NPZ |
+| **Total** | **1,400** | |
 
-| Path | Purpose |
-| --- | --- |
-| `malaria_ssl_budget_matched_reproducibility-v1.0.0/` | Original release, pinned by Git submodule |
-| `protocol/` | Dated common protocol and test families |
-| `resnet18_fixmatch_sham_v1.0.0/` | ResNet 1/10% training and frozen seed code |
-| `convnext_resnet_matched_pilot_2026-11-28/` | Dated ConvNeXt pilot and protocol source |
-| `convnext_resnet_matched_campaign_2026-11-28/` | ConvNeXt 1/10% training and evaluation code |
-| `resnet18_common_midbudgets_2026-11-29/`, `convnext_common_midbudgets_2026-12-02/` | 3/5/7% code |
-| `fullbudget_100pct_preparation_2026-12-03/`, `fullbudget_100pct_crossdomain_2026-12-10/` | 100% supervised reference and evaluation code |
-| `resnet18_traceable_1_10_2026-12-10/` | ResNet 1/10% per-image transfer reevaluation and audit code |
-| `resnet18_traceable_3_5_7_false_2026-12-11/` | ResNet 3/5/7% corrected-checkpoint evaluation and analysis code |
-| `results/article_snapshot/` | Existing lightweight figures, tables, detailed scores and audits |
-| `raw_predictions/` | Per-image ConvNeXt, new ResNet and supervised 100% predictions |
-| `results/consolidated_false_only/` | Regenerated figures, tables and plotted values |
-| `inputs/` | Portable input CSVs and configuration for regenerating the figures and tables |
-| `environment/` | Original requirements and observed Python package versions |
+Internal SHA-256 manifests cover every file in each source directory. The root `SHA256SUMS.txt` covers all tracked files. The supervised source-validation archives are needed to validate the 100% thresholds; the remaining 160 supervised archives provide transfer and in-domain test scores.
 
-The source scripts retain their original directory names and relative path
-contracts. Run them from a complete study workspace containing the image
-patches and the checkpoints; this repository alone does not include either.
-The `results/article_snapshot/` directory contains current consolidated figures and tables.
+## Known protocol difference
 
-`raw_predictions/convnext_1_10/` contains 240 original `.csv.gz` prediction
-files with sidecar metadata; `raw_predictions/convnext_3_5_7/` contains 360.
-ConvNeXt used compressed CSV rather than NPZ for these transfers, so the
-native files are preserved. `raw_predictions/supervised_100/` contains the
-existing ConvNeXt and ResNet 100% NPZ files. The 240 ResNet 1/10% NPZ files and checkpoint metadata are in
-`raw_predictions/resnet18_1_10_false/`. The 360 corrected ResNet 3/5/7% NPZ
-files are in `raw_predictions/resnet18_3_5_7_false/`; all 12 directions and
-all five seeds are traceable by image ID, with checkpoint hashes. NIH-source
-models use the corrected weighted-sampler checkpoints. The six-test Holm
-analysis is in `results/article_snapshot/Analyses statistiques/crossdomain_results_3_5_7/`.
+The ConvNeXt 3%/5%/7% inference sidecars report `cudnn.benchmark=True`; ResNet 3%/5%/7% and both architectures at 1%/10% report `False`. The supplied predictions, image IDs, labels and frozen splits pass validation, but the intermediate-budget cross-architecture tests retain this inference-setting difference. It is reported in the tables and must be considered when interpreting those comparisons. No replacement inference was run.
 
-## Verify the code and data splits
+The image-level validation probabilities used to select each SSL source threshold are not part of the 1,400 published prediction files. Their validation identifiers and hashes are retained in metadata, and thresholds are consistent across the three target directions for a checkpoint; the underlying source-validation threshold calculation cannot be independently reconstructed from this bundle alone. Checkpoint weights are not distributed. The 400 local SSL checkpoints were matched to their recorded SHA-256 hashes; supervised 100% archive checkpoint IDs match their source-validation archives, while those weight files were unavailable for a separate local file-hash check.
 
-```bash
-git clone --recurse-submodules https://github.com/joelsonta/malaria-common-protocol-reproducibility.git
-cd malaria-common-protocol-reproducibility
-python3 scripts/verify_bundle.py
-```
+Historical FixMatch/sham in-domain CSVs are excluded because their raw prediction files are not among the authorized sources. Figure 2 therefore shows only verified supervised 100% in-domain references.
 
-To rebuild the ResNet transfer CSV inputs from the archived 240 NPZ files:
+## Rebuild
 
-```bash
-python3 scripts/build_resnet_transfer_inputs.py
-```
-
-To rebuild the current figures and tables from the bundled detailed CSVs:
+From the repository root, install the pinned analysis dependencies and run:
 
 ```bash
 python3 -m venv .venv
 .venv/bin/python -m pip install -r environment/requirements-analysis.txt
-.venv/bin/python build_fixmatch_paper.py --config inputs/inputs.json --output reproduced_article
+.venv/bin/python scripts/verify_bundle.py
+.venv/bin/python scripts/consolidate_authorized_outputs.py --verify-only
+.venv/bin/python scripts/consolidate_authorized_outputs.py --output results/consolidated_v1_2
+.venv/bin/python scripts/export_consolidated_inputs.py
+.venv/bin/python scripts/build_consolidated_paper.py --config inputs/inputs.json --output results/consolidated_v1_2/paper_assets
 ```
 
-The bundle verifier also validates the original release. For model inference, obtain
-the source images under the provider terms documented in the original
-release's `data/README.md`, then place the patches at paths expected by the
-frozen splits. Saved checkpoints are intentionally excluded because of their
-size; checkpoint hashes in the audits identify the exact models.
+The first command verifies files, metadata, image IDs, labels, split hashes, paired arms, architecture keys and statistical-family sizes. The final command writes figures as PDF/SVG and tables as CSV/LaTeX. The CI workflow rebuilds and compares the consolidated CSV values.
 
-## Licenses
+## Repository map
 
-Code: MIT. Author-generated documentation and numerical artifacts: CC BY 4.0.
-Source dataset images keep their providers' terms and are not distributed here.
-See `LICENSES/README.md`.
+| Path | Contents |
+|---|---|
+| `protocol/` | Dated protocols and statistical analysis plans; retained unchanged |
+| `raw_predictions/` | The 1,400 authorized prediction archives and their manifests |
+| `inputs/` | Five-budget paired scores and per-run provenance metadata generated from those archives |
+| `results/consolidated_v1_2/` | Recomputed score tables, per-seed effects, Holm tests, validation report and generated figure/table assets |
+| `results/article_snapshot/` | Article-facing figures, tables, detailed scores and training audits |
+| `scripts/` | Validation, consolidation, input export, figure/table generation and bundle verification |
+| `scripts/historical/` | Superseded one-budget ResNet export helpers, retained for provenance and excluded from CI |
+| `malaria_ssl_budget_matched_reproducibility-v1.0.0/` | Historical release submodule; not an analysis input |
+
+Training scripts, dated plans, frozen splits and valid training audits remain available. Trained weights and dataset images are excluded; obtain images under the terms in the original release.
+
+## License
+
+Code: MIT. Author-generated documentation and numerical outputs: CC BY 4.0. Source dataset images retain their providers' terms.

@@ -1,0 +1,47 @@
+{
+  "status": "PASS_WITH_PROTOCOL_DIFFERENCE",
+  "ssl_transfer_evaluations": 1200,
+  "supervised_score_cells": 160,
+  "supervised_archives": 200,
+  "seeds": [
+    42,
+    2024,
+    123,
+    314,
+    7
+  ],
+  "datasets": [
+    "iml",
+    "nih",
+    "bbbc041",
+    "plasmocount"
+  ],
+  "budgets_pct": [
+    1,
+    3,
+    5,
+    7,
+    10
+  ],
+  "directions_per_seed_budget_arm_architecture": 12,
+  "paired_arms": [
+    "fixmatch",
+    "sham"
+  ],
+  "holm_families": {
+    "resnet18_primary_m5": 5,
+    "resnet18_midbudget_m6": 6,
+    "convnext_tiny_primary_m5": 5,
+    "convnext_tiny_midbudget_m6": 6,
+    "architecture_primary_m4": 4,
+    "architecture_midbudget_m6": 6
+  },
+  "cudnn_benchmark": {
+    "resnet18_1_10": false,
+    "resnet18_3_5_7": false,
+    "convnext_1_10": false,
+    "convnext_3_5_7": true
+  },
+  "checkpoint_weight_files_in_bundle": false,
+  "all_predictions_split_and_pair_checked": true
+}

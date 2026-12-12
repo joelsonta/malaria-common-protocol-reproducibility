@@ -1,33 +1,24 @@
 # Changelog
 
-## Unreleased
+## v1.2.0 — 2026-12-12
 
-- Replaced historical ResNet-18 3/5/7% transfer summaries with the 360 traceable evaluations using corrected NIH weighted-sampler checkpoints and `cudnn.benchmark=False`.
-- Added per-image prediction NPZs, checkpoint and SHA-256 provenance, a standalone NPZ-to-statistics verifier, and the six-test Holm analysis.
+- Consolidated five-budget transfer predictions exclusively from the five authorized prediction directories; verified 1,400 files, split IDs/labels, paired arms and checkpoint metadata.
+- Recomputed all per-seed/per-direction effects, confidence intervals and the six frozen Holm families.
+- Preserved the pre-specified 1% zero-shot F1 analysis outside Holm correction; other F1 estimates are labeled descriptive/exploratory.
+- Regenerated article figures and tables for 1%, 3%, 5%, 7% and 10%; removed superseded active statistical exports and legacy score CSVs.
+- Removed the superseded `reanalysis_false_only` exports, dated cross-domain summaries and legacy paper-input audits; retained their dated protocols and training audits.
+- Archived prior paper-input/build utilities as historical and made the v1.2.0 raw-prediction rebuild the only active generation path.
+- Refreshed input CSVs, metadata, internal and root SHA-256 manifests, verification script, CI, indexes and status documentation.
+- Recorded the ConvNeXt versus ResNet `cudnn.benchmark` difference for 3%/5%/7%; no training or GPU inference was run.
 
 ## v1.1.3 — 2026-12-11
 
-- Complete ResNet metric exports with frozen split and test-ID hashes.
-- Copy metric exports and internal score manifest in the publication helper.
-- Verify full Git-tracked file coverage in the root SHA-256 manifest.
-
-- Removed legacy-score comparison from the evaluation/archive pipeline.
-- Added internal ResNet manifest validation and CI checks for CSV regeneration.
+- Prior ResNet traceable-results maintenance release. Its active outputs are superseded by the five-budget v1.2.0 consolidation.
 
 ## v1.1.0 — 2026-12-11
 
-- Replaced ResNet 1%/10% transfer inputs with image-identified predictions
-  evaluated using `cudnn.benchmark=False`.
-- Recomputed target-validation F1, per-direction effects, seed-level effects,
-  confidence intervals, and planned Holm tests.
-- Regenerated the affected article figures and tables; retained raw NPZ scores
-  and per-run metadata with SHA-256 hashes.
-- Removed the superseded architecture comparison export.
+- Added image-identified ResNet transfer results at 1% and 10% with `cudnn.benchmark=False`.
 
 ## v1.0.0 — 2026-12-10
 
-- Added the frozen common-protocol training, evaluation, and analysis code.
-- Pinned the original study release as a Git submodule.
-- Included existing lightweight results, portable figure/table inputs, and
-  SHA-256 verification.
-- Excluded model weights and source images.
+- Added the frozen common-protocol training, evaluation and analysis code and pinned the original study release as a submodule.

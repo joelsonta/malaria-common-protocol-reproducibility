@@ -1,84 +1,45 @@
 {
-  "release": "../malaria_ssl_budget_matched_reproducibility-v1.0.0",
-  "protocol": "../protocol/PROTOCOL_2026-11-28.md",
-  "inputs": [
-    {
-      "architecture": "convnext_tiny",
-      "context": "in_domain",
-      "results": "convnext_tiny_in_domain.csv",
-      "metadata": "convnext_tiny_in_domain_metadata.csv"
-    },
-    {
-      "architecture": "convnext_tiny",
-      "context": "transfer",
-      "results": "convnext_tiny_transfer.csv",
-      "metadata": "convnext_tiny_transfer_metadata.csv"
-    },
-    {
-      "architecture": "resnet18",
-      "context": "in_domain",
-      "results": "resnet18_in_domain.csv",
-      "metadata": "resnet18_in_domain_metadata.csv"
-    },
-    {
-      "architecture": "resnet18",
-      "context": "transfer",
-      "results": "resnet18_transfer.csv",
+  "version": "1.2.0",
+  "builder": "scripts/build_consolidated_paper.py",
+  "analysis": "scripts/consolidate_authorized_outputs.py",
+  "authorized_prediction_sources": [
+    "raw_predictions/resnet18_1_10_false/",
+    "raw_predictions/resnet18_3_5_7_false/",
+    "raw_predictions/convnext_1_10/",
+    "raw_predictions/convnext_3_5_7/",
+    "raw_predictions/supervised_100/"
+  ],
+  "consolidated_transfer": "../results/consolidated_v1_2/transfer_scores_all_budgets.csv",
+  "consolidated_supervised": "../results/consolidated_v1_2/supervised_100_scores.csv",
+  "inputs": {
+    "resnet18_transfer": {
+      "scores": "resnet18_transfer.csv",
       "metadata": "resnet18_transfer_metadata.csv"
     },
-    {
-      "architecture": "convnext_tiny",
-      "context": "transfer",
-      "format": "supervised",
-      "results": "convnext_100pct_transfer_metrics.csv",
-      "metadata": "convnext_tiny_100pct_transfer_metadata.csv",
-      "metrics": {
-        "auc": "auc",
-        "ap": "ap",
-        "f1_zeroshot": "f1_zeroshot"
-      }
+    "convnext_tiny_transfer": {
+      "scores": "convnext_tiny_transfer.csv",
+      "metadata": "convnext_tiny_transfer_metadata.csv"
     },
-    {
-      "architecture": "resnet18",
-      "context": "transfer",
-      "format": "supervised",
-      "results": "resnet_100pct_transfer_metrics.csv",
-      "metadata": "resnet18_100pct_transfer_metadata.csv",
-      "metrics": {
-        "auc": "auc",
-        "ap": "ap",
-        "f1_zeroshot": "f1_zeroshot"
-      }
+    "resnet18_supervised_100_transfer": {
+      "scores": "resnet_100pct_transfer_metrics.csv",
+      "metadata": "resnet18_100pct_transfer_metadata.csv"
     },
-    {
-      "architecture": "convnext_tiny",
-      "context": "in_domain",
-      "format": "supervised",
-      "results": "convnext_100pct_in_domain_metrics.csv",
-      "metadata": "convnext_tiny_100pct_in_domain_metadata.csv",
-      "columns": {
-        "source": "dataset"
-      },
-      "metrics": {
-        "auc": "auc",
-        "ap": "ap",
-        "f1_zeroshot": "f1_zeroshot"
-      }
+    "convnext_tiny_supervised_100_transfer": {
+      "scores": "convnext_100pct_transfer_metrics.csv",
+      "metadata": "convnext_tiny_100pct_transfer_metadata.csv"
     },
-    {
-      "architecture": "resnet18",
-      "context": "in_domain",
-      "format": "supervised",
-      "results": "resnet_100pct_in_domain_metrics.csv",
-      "metadata": "resnet18_100pct_in_domain_metadata.csv",
-      "columns": {
-        "source": "dataset"
-      },
-      "metrics": {
-        "auc": "auc",
-        "ap": "ap",
-        "f1_zeroshot": "f1_zeroshot"
-      }
+    "resnet18_supervised_100_in_domain": {
+      "scores": "resnet_100pct_in_domain_metrics.csv",
+      "metadata": "resnet18_100pct_in_domain_metadata.csv"
+    },
+    "convnext_tiny_supervised_100_in_domain": {
+      "scores": "convnext_100pct_in_domain_metrics.csv",
+      "metadata": "convnext_tiny_100pct_in_domain_metadata.csv"
     }
+  },
+  "notes": [
+    "Only per-image authorized prediction archives are metric sources.",
+    "No historical SSL in-domain score is included; its raw prediction archive was not retained in the authorized sources.",
+    "ConvNeXt 3/5/7 inference metadata has cudnn.benchmark=True; ResNet 3/5/7 has False."
   ]
 }

@@ -1,0 +1,8 @@
+stage,description
+Frozen splits,4 datasets · 5 seeds
+Train,"5 + 20 fixed epochs
+BF16"
+Evaluate,"12 transfer directions
+11-view TTA"
+Analyze,"5 seeds as units
+Holm by frozen family"
