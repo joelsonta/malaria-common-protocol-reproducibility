@@ -22,5 +22,7 @@ jobs:
           python3 scripts/build_resnet_transfer_inputs.py --output-dir /tmp/resnet-inputs
           cmp inputs/resnet18_transfer.csv /tmp/resnet-inputs/resnet18_transfer.csv
           cmp inputs/resnet18_transfer_metadata.csv /tmp/resnet-inputs/resnet18_transfer_metadata.csv
+      - name: Recompute and verify ResNet 3/5/7 transfer analysis from NPZs
+        run: python3 scripts/recompute_resnet_3_5_7.py --verify-published
       - name: Regenerate figures and tables
         run: python3 build_fixmatch_paper.py --config inputs/inputs.json --output reproduced_article

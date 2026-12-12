@@ -21,3 +21,7 @@ __pycache__/
 *.zip
 *.tar
 *.tar.gz
+
+# Published traceable ResNet 3/5/7% predictions
+!raw_predictions/resnet18_3_5_7_false/
+!raw_predictions/resnet18_3_5_7_false/**/*.npz

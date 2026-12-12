@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Replaced historical ResNet-18 3/5/7% transfer summaries with the 360 traceable evaluations using corrected NIH weighted-sampler checkpoints and `cudnn.benchmark=False`.
+- Added per-image prediction NPZs, checkpoint and SHA-256 provenance, a standalone NPZ-to-statistics verifier, and the six-test Holm analysis.
+
 ## v1.1.3 — 2026-12-11
 
 - Complete ResNet metric exports with frozen split and test-ID hashes.

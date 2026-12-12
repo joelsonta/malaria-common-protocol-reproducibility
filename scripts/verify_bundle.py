@@ -63,6 +63,28 @@ def main() -> None:
         with file.open("rb") as stream:
             if hashlib.file_digest(stream, "sha256").hexdigest() != digest:
                 raise RuntimeError(f"ResNet internal SHA-256 mismatch: {rel}")
+    midbudget = ROOT / "raw_predictions" / "resnet18_3_5_7_false"
+    mid_scores = midbudget / "scores"
+    mid_count = len(list(mid_scores.rglob("*.npz")))
+    if mid_count != 360:
+        raise RuntimeError(f"ResNet 3/5/7 traceable scores: expected 360, found {mid_count}")
+    mid_manifest = midbudget / "SHA256SUMS"
+    listed = set()
+    for line in mid_manifest.read_text(encoding="utf-8").splitlines():
+        digest, rel = line.split("  ", 1)
+        rel_path = Path(rel)
+        if rel_path.is_absolute() or ".." in rel_path.parts or rel in listed:
+            raise RuntimeError(f"Unsafe or duplicate ResNet midbudget manifest path: {rel}")
+        listed.add(rel)
+        file = midbudget / rel_path
+        if not file.is_file():
+            raise RuntimeError(f"Missing ResNet midbudget artifact: {rel}")
+        with file.open("rb") as stream:
+            if hashlib.file_digest(stream, "sha256").hexdigest() != digest:
+                raise RuntimeError(f"ResNet midbudget SHA-256 mismatch: {rel}")
+    actual_mid = {f.relative_to(midbudget).as_posix() for f in midbudget.rglob("*") if f.is_file() and f.name != "SHA256SUMS"}
+    if listed != actual_mid:
+        raise RuntimeError(f"ResNet midbudget manifest coverage mismatch: missing={len(actual_mid-listed)}, stale={len(listed-actual_mid)}")
     subprocess.run(
         [sys.executable, str(RELEASE / "scripts" / "verify_release.py")],
         check=True,

@@ -1,8 +1,18 @@
 {
-  "score_files": 360,
+  "input_npz_count": 360,
   "paired_cells": 180,
   "directions": 12,
-  "budgets": 3,
-  "seeds": 5,
-  "missing": 0
+  "budgets": [
+    3,
+    5,
+    7
+  ],
+  "seeds": [
+    42,
+    2024,
+    123,
+    314,
+    7
+  ],
+  "holm_family": "two-sided paired-seed t-tests: ROC-AUC and AP \u00d7 3 budgets; Holm m=6"
 }

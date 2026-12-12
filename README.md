@@ -38,7 +38,8 @@ exploratory.
 | `convnext_resnet_matched_campaign_2026-11-28/` | ConvNeXt 1/10% training and evaluation code |
 | `resnet18_common_midbudgets_2026-11-29/`, `convnext_common_midbudgets_2026-12-02/` | 3/5/7% code |
 | `fullbudget_100pct_preparation_2026-12-03/`, `fullbudget_100pct_crossdomain_2026-12-10/` | 100% supervised reference and evaluation code |
-| `resnet18_traceable_1_10_2026-12-10/` | ResNet per-image transfer reevaluation and audit code |
+| `resnet18_traceable_1_10_2026-12-10/` | ResNet 1/10% per-image transfer reevaluation and audit code |
+| `resnet18_traceable_3_5_7_false_2026-12-11/` | ResNet 3/5/7% corrected-checkpoint evaluation and analysis code |
 | `results/article_snapshot/` | Existing lightweight figures, tables, detailed scores and audits |
 | `raw_predictions/` | Per-image ConvNeXt, new ResNet and supervised 100% predictions |
 | `results/consolidated_false_only/` | Regenerated figures, tables and plotted values |
@@ -54,9 +55,12 @@ The `results/article_snapshot/` directory contains current consolidated figures 
 files with sidecar metadata; `raw_predictions/convnext_3_5_7/` contains 360.
 ConvNeXt used compressed CSV rather than NPZ for these transfers, so the
 native files are preserved. `raw_predictions/supervised_100/` contains the
-existing ConvNeXt and ResNet 100% NPZ files. The 240 new ResNet 1/10% NPZ files
-and checkpoint metadata are in `raw_predictions/resnet18_1_10_false/`. The
-statistics there use five seeds and equal weighting over the 12 directions.
+existing ConvNeXt and ResNet 100% NPZ files. The 240 ResNet 1/10% NPZ files and checkpoint metadata are in
+`raw_predictions/resnet18_1_10_false/`. The 360 corrected ResNet 3/5/7% NPZ
+files are in `raw_predictions/resnet18_3_5_7_false/`; all 12 directions and
+all five seeds are traceable by image ID, with checkpoint hashes. NIH-source
+models use the corrected weighted-sampler checkpoints. The six-test Holm
+analysis is in `results/article_snapshot/Analyses statistiques/crossdomain_results_3_5_7/`.
 
 ## Verify the code and data splits
 
