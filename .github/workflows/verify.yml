@@ -33,4 +33,10 @@ jobs:
       - name: Rebuild figures, values and tables
         run: |
           python3 scripts/build_consolidated_paper.py --config inputs/inputs.json --output /tmp/paper_assets
-          diff -qr results/consolidated_v1_2/paper_assets /tmp/paper_assets
+          # Compare reproducible vector sources and data exactly. PDF byte streams
+          # can differ across runner/library builds despite identical figure data.
+          diff -qr --exclude='*.pdf' results/consolidated_v1_2/paper_assets /tmp/paper_assets
+          for file in /tmp/paper_assets/*.pdf; do
+            test -s "$file"
+            test "$(head -c 5 "$file")" = '%PDF-'
+          done
