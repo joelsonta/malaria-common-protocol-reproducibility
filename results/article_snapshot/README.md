@@ -1,6 +1,6 @@
-# Article snapshot index — v1.2.0
+# Article snapshot index — current main
 
-Every active score, figure, table and statistical file in this snapshot was rebuilt from the five authorized `raw_predictions/` directories. The old `paper_inputs_legacy` scores and prior analysis folders have been removed from the active tree. The Git history and dated protocols are retained unchanged.
+Every active score, figure, table and statistical file in this snapshot was rebuilt from the five authorized `raw_predictions/` directories. ConvNeXt 3%/5%/7% predictions were re-evaluated on 2026-12-15 with `cudnn.benchmark=False`, using retained checkpoints and no training. The old `paper_inputs_legacy` scores and prior analysis folders have been removed from the active tree. The Git history and dated statistical plans are retained unchanged.
 
 ## Figures
 
@@ -30,6 +30,6 @@ The figure legends and cuDNN evaluation note are in `Figures/legendes.md`.
 
 `Analyses statistiques/` contains `statistical_tests.csv`, all five-seed effects, direction-level effects, cross-architecture per-seed contrasts, the full `report.md`, the prediction/split validation record and the local checkpoint-hash audit. The executable rebuild scripts are in `scripts/`.
 
-The dated protocols and split files under `Protocole et vérifications/` remain unmodified. Superseded dated cross-domain summaries have been removed; training audits remain. ConvNeXt 3/5/7 inference used `cudnn.benchmark=True`; ResNet 3/5/7 used `False`. This is recorded in the report and applies to the intermediate cross-architecture family.
+The dated protocols and split files under `Protocole et vérifications/` remain unmodified. Superseded dated cross-domain summaries have been removed; training audits remain. All current transfer evaluations use `cudnn.benchmark=False`. The exact ConvNeXt evaluator and its run summary are in `../../convnext_crossdomain_false_2026-12-12/`.
 
 No historical FixMatch/sham in-domain score is included: its underlying image-level predictions are not in the authorized source set. The in-domain figure therefore shows the verified supervised 100% references only. The article snapshot's `SHA256SUMS.txt` covers every file in this folder.

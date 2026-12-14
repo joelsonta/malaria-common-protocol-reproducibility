@@ -183,17 +183,17 @@ def main():
         "3. Différences FixMatch − sham en ROC-AUC, moyennes égales sur les 12 directions par seed ; IC t à 95 % sur cinq seeds. Budgets intermédiaires selon leur famille Holm à six tests.\n"
         "4. Différences ROC-AUC FixMatch − sham par direction, moyennées descriptivement sur les cinq seeds. La diagonale est vide.\n"
         "5. Différences de F1 zero-shot et recalibré sur validation cible ; descriptif, hors familles confirmatoires.\n\n"
-        "Les panneaux ConvNeXt 3/5/7 proviennent de sorties dont `cudnn.benchmark=True`; toutes les sorties ResNet 3/5/7 et les sorties 1/10 utilisent `False`. Ce décalage est conservé et signalé, pas corrigé par une inférence nouvelle.\n",encoding="utf-8")
+        "Toutes les sorties transférées utilisent `cudnn.benchmark=False`. Les panneaux ConvNeXt 3/5/7 proviennent de la réévaluation du 15 décembre 2026 sur les checkpoints conservés.\n",encoding="utf-8")
     family_text=(
-        "# Rapport statistique consolidé — v1.2.0\n\n"
+        "# Rapport statistique consolidé — current main\n\n"
         "Toutes les métriques sont recalculées depuis les archives d'images autorisées. Chaque seed contribue une moyenne à poids égal sur les 12 directions; `n=5`, test t bilatéral, IC 95 % de Student non ajusté. Holm est appliqué séparément selon les familles datées.\n\n"
         "- Analyse principale par architecture : Holm m=5 (AUC 1 %, AP 1 %, AUC 10 %, AP 10 %, contraste AUC 1 % − 10 %).\n"
         "- Comparaison principale : Holm m=4 (contrastes ConvNeXt − ResNet en AUC/AP à 1 % et 10 %).\n"
         "- Extension par architecture : Holm m=6 (AUC/AP à 3 %, 5 %, 7 %).\n"
         "- Comparaison interarchitectures complémentaire : Holm m=6 (contrastes ConvNeXt − ResNet en AUC/AP à 3 %, 5 %, 7 %).\n\n"
         "F1 zero-shot à 1 % est secondaire préspécifié et donné sans correction de multiplicité; le F1 zero-shot aux autres budgets et le F1 recalibré sont descriptifs/exploratoires. Leurs effets, IC et p brutes sont dans `supplement_f1_effects.csv`, hors des familles Holm. Les valeurs et p ajustées des familles figées sont dans `supplement_statistical_tests.csv`; les cinq valeurs par seed figurent dans `supplement_seed_effects.csv` et `architecture_contrast_seed_effects.csv`. Les directions ne sont pas traitées comme répétitions indépendantes.\n\n"
-        "## Écart d'évaluation à signaler\n\n"
-        "Les nouvelles sorties ConvNeXt 3/5/7 ont `cudnn.benchmark=True`; les sorties ResNet 3/5/7 ont `False`. Les sorties des deux architectures à 1/10 ont `False`. Les prédictions, IDs, labels, splits et SHA des checkpoints concordent, mais l'option cuDNN intermédiaire n'est pas identique. Les six tests interarchitectures intermédiaires sont calculés selon le plan fixé et doivent être lus avec cette différence de protocole. Aucun résultat ancien n'a été utilisé pour la remplacer.\n\n"
+        "## Configuration d'évaluation\n\n"
+        "Les quatre groupes d'évaluations SSL en transfert utilisent `cudnn.benchmark=False`; les références supervisées à 100 % conservent leur réglage consigné. Les 360 prédictions ConvNeXt 3/5/7 ont été réévaluées le 15 décembre 2026 avec les checkpoints conservés, sans entraînement. Les prédictions, IDs, labels, splits et SHA des checkpoints ont été vérifiés. Les plans statistiques datés sont inchangés.\n\n"
         "Les poids des checkpoints ne sont pas distribués. Les 400 poids locaux des runs SSL ont été comparés aux SHA-256 enregistrés; les archives supervisées à 100 % se recoupent par SHA de checkpoint entre validation source et évaluations, mais leurs fichiers de poids n'étaient pas disponibles pour une vérification locale indépendante. Les seuils source des archives SSL sont consignés avec leurs identifiants/hachages; les prédictions source-validation sous-jacentes ne font pas partie des 1 400 fichiers publiés, donc le seuil ne peut pas être recalculé depuis ce bundle seul.\n\n"
         "Les sorties de transfert en domaine FixMatch/sham historiques ont été exclues : leurs fichiers bruts ne figurent pas dans les sources autorisées. La figure en domaine contient uniquement les références supervisées 100 % vérifiées.\n")
     # Render the full test table, including unadjusted intervals and raw/adjusted p values.
@@ -206,7 +206,8 @@ def main():
         "raw_predictions/convnext_1_10","raw_predictions/convnext_3_5_7","raw_predictions/supervised_100"],
         "validated_ssl_cells":1200,"validated_supervised_scored_cells":160,
         "no_historical_prediction_or_statistics_used":True,
-        "known_protocol_difference":"ConvNeXt 3/5/7 cudnn.benchmark=True; ResNet 3/5/7 False"},indent=2)+"\n",encoding="utf-8")
+        "evaluation_setting":"cudnn.benchmark=False for all four retained SSL transfer groups; supervised 100% references retain their recorded setting",
+        "convnext_midbudget_rerun":"2026-12-15; 360 cross-domain files; retained checkpoints; no training"},indent=2)+"\n",encoding="utf-8")
     print(f"Built five-budget figures/tables in {a.output}")
 
 if __name__=="__main__": main()

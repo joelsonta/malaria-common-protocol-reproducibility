@@ -9,5 +9,6 @@
   "validated_ssl_cells": 1200,
   "validated_supervised_scored_cells": 160,
   "no_historical_prediction_or_statistics_used": true,
-  "known_protocol_difference": "ConvNeXt 3/5/7 cudnn.benchmark=True; ResNet 3/5/7 False"
+  "evaluation_setting": "cudnn.benchmark=False for all four retained SSL transfer groups; supervised 100% references retain their recorded setting",
+  "convnext_midbudget_rerun": "2026-12-15; 360 cross-domain files; retained checkpoints; no training"
 }

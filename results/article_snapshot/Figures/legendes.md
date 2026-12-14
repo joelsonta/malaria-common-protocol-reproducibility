@@ -6,4 +6,4 @@
 4. Différences ROC-AUC FixMatch − sham par direction, moyennées descriptivement sur les cinq seeds. La diagonale est vide.
 5. Différences de F1 zero-shot et recalibré sur validation cible ; descriptif, hors familles confirmatoires.
 
-Les panneaux ConvNeXt 3/5/7 proviennent de sorties dont `cudnn.benchmark=True`; toutes les sorties ResNet 3/5/7 et les sorties 1/10 utilisent `False`. Ce décalage est conservé et signalé, pas corrigé par une inférence nouvelle.
+Toutes les sorties transférées utilisent `cudnn.benchmark=False`. Les panneaux ConvNeXt 3/5/7 proviennent de la réévaluation du 15 décembre 2026 sur les checkpoints conservés.

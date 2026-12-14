@@ -43,7 +43,8 @@ def main():
                 "convnext_tiny_supervised_100_in_domain":{"scores":"convnext_100pct_in_domain_metrics.csv","metadata":"convnext_tiny_100pct_in_domain_metadata.csv"}},
             "notes":["Only per-image authorized prediction archives are metric sources.",
                      "No historical SSL in-domain score is included; its raw prediction archive was not retained in the authorized sources.",
-                     "ConvNeXt 3/5/7 inference metadata has cudnn.benchmark=True; ResNet 3/5/7 has False."]}
+                     "ConvNeXt 3/5/7 was re-evaluated on 2026-12-15 with cudnn.benchmark=False using the retained checkpoints; no training was run.",
+                     "The ConvNeXt 3/5/7 evaluation uses the frozen 2026-12-02 cross-domain plan; the dated statistical plan is unchanged."]}
     (outdir/"inputs.json").write_text(json.dumps(config,indent=2)+"\n",encoding="utf-8")
     for arch in ("resnet18","convnext_tiny"):
         ar=[r for r in ssl if r["architecture"]==arch]

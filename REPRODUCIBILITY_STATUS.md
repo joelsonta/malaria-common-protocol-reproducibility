@@ -1,4 +1,4 @@
-# Reproducibility status — v1.2.0 (2026-12-12)
+# Reproducibility status — current `main` after the v1.2.0 release
 
 ## Current validation
 
@@ -20,13 +20,13 @@ The dated analysis plans are unchanged. The consolidated outputs report:
 
 Each seed is one statistical unit. The 12 direction effects are averaged with equal weights within each seed. Confidence intervals are unadjusted 95% Student-t intervals; raw and Holm-adjusted p-values are both published. Zero-shot F1 at 1% is secondary and pre-specified, reported without multiplicity adjustment. Other F1 summaries and direction-specific effects are descriptive/exploratory.
 
-## Known differences and unavailable material
+## Evaluation settings and unavailable material
 
-- ConvNeXt 3%/5%/7% inference used `cudnn.benchmark=True`; ResNet 3%/5%/7% used `False`. Both use 11-view TTA and the same frozen target IDs/labels. Intermediate cross-architecture tests are therefore reported with this setting difference, not described as perfectly identical inference protocols.
-- The 1%/10% sources for both architectures use `False`.
+- All four retained SSL transfer groups (two architectures × primary/intermediate budget groups) use `cudnn.benchmark=False`. The supervised 100% references retain their recorded evaluation setting. The 360 ConvNeXt 3%/5%/7% predictions were regenerated on 2026-12-15 from the retained checkpoints, with frozen target IDs/labels, 11-view TTA and source-validation thresholds. No training was run; the dated statistical plans were not changed.
+- The immutable `v1.2.0` release tag preserves its original snapshot. Current `main` contains the validated re-evaluation and regenerated active analyses.
 - SSL source-validation probabilities used to determine the zero-shot threshold are not among the 1,400 prediction files. The source validation ID, threshold, and hashes are recorded in sidecars; the threshold is consistent across target directions for each checkpoint, but it cannot be independently recomputed from this bundle alone.
 - The 100% checkpoint files are not locally available for independent file-hash verification. The source-validation and scored archives carry matching checkpoint SHA-256 identifiers. Model weights are not published.
 - Historical SSL in-domain summaries are excluded because their source prediction files are not among the authorized directories. The in-domain figure contains only verified supervised 100% references.
 - The original ConvNeXt FP16/early-stopping release remains pinned as a submodule for historical reproduction and is excluded from current calculations.
 
-No training or GPU inference was run for this consolidation.
+No training was run for this update. The separate ConvNeXt re-evaluation used GPU inference; consolidation and figure/table generation use the saved predictions only.

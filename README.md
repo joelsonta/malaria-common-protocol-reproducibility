@@ -2,7 +2,7 @@
 
 This repository contains the image-level predictions and reproducible analyses for ResNet-18 and ConvNeXt-Tiny. The original v1.0.0 study release is pinned as a Git submodule for split and protocol provenance; its FP16/early-stopping results are excluded from all current analyses.
 
-**Current bundle:** v1.2.0. Consolidated transfer results cover 1%, 3%, 5%, 7% and 10%. Analyses use only the five authorized prediction directories listed below. No training or model inference is needed to rebuild the statistics and article assets.
+**Current branch:** `main`, with a post-v1.2.0 ConvNeXt re-evaluation update. The `v1.2.0` tag remains the immutable release snapshot; the current branch replaces the retained ConvNeXt 3%/5%/7% predictions with a validated `cudnn.benchmark=False` evaluation. Consolidated transfer results cover 1%, 3%, 5%, 7% and 10%. No training or model inference is needed to rebuild the statistics and article assets from the published predictions.
 
 ## Study design
 
@@ -25,9 +25,9 @@ This repository contains the image-level predictions and reproducible analyses f
 
 Internal SHA-256 manifests cover every file in each source directory. The root `SHA256SUMS.txt` covers all tracked files. The supervised source-validation archives are needed to validate the 100% thresholds; the remaining 160 supervised archives provide transfer and in-domain test scores.
 
-## Known protocol difference
+## Evaluation configuration
 
-The ConvNeXt 3%/5%/7% inference sidecars report `cudnn.benchmark=True`; ResNet 3%/5%/7% and both architectures at 1%/10% report `False`. The supplied predictions, image IDs, labels and frozen splits pass validation, but the intermediate-budget cross-architecture tests retain this inference-setting difference. It is reported in the tables and must be considered when interpreting those comparisons. No replacement inference was run.
+All four retained SSL transfer groups (two architectures × primary/intermediate budget groups) use `cudnn.benchmark=False`. The supervised 100% references retain their recorded evaluation setting. The 360 ConvNeXt 3%/5%/7% predictions were re-evaluated on 2026-12-15 from the retained checkpoints; no training was run. The re-evaluation retained the 11-view TTA, source-validation thresholds, frozen target IDs and labels, and the dated statistical plan. Its run code and summary are archived in `convnext_crossdomain_false_2026-12-12/`; the 360 authoritative predictions remain in `raw_predictions/convnext_3_5_7/`.
 
 The image-level validation probabilities used to select each SSL source threshold are not part of the 1,400 published prediction files. Their validation identifiers and hashes are retained in metadata, and thresholds are consistent across the three target directions for a checkpoint; the underlying source-validation threshold calculation cannot be independently reconstructed from this bundle alone. Checkpoint weights are not distributed. The 400 local SSL checkpoints were matched to their recorded SHA-256 hashes; supervised 100% archive checkpoint IDs match their source-validation archives, while those weight files were unavailable for a separate local file-hash check.
 
@@ -56,7 +56,7 @@ The first command verifies files, metadata, image IDs, labels, split hashes, pai
 | `protocol/` | Dated protocols and statistical analysis plans; retained unchanged |
 | `raw_predictions/` | The 1,400 authorized prediction archives and their manifests |
 | `inputs/` | Five-budget paired scores and per-run provenance metadata generated from those archives |
-| `results/consolidated_v1_2/` | Recomputed score tables, per-seed effects, Holm tests, validation report and generated figure/table assets |
+| `results/consolidated_v1_2/` | Recomputed score tables, per-seed effects, Holm tests, validation report and generated figure/table assets for current `main` |
 | `results/article_snapshot/` | Article-facing figures, tables, detailed scores and training audits |
 | `scripts/` | Validation, consolidation, input export, figure/table generation and bundle verification |
 | `scripts/historical/` | Superseded one-budget ResNet export helpers, retained for provenance and excluded from CI |

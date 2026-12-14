@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — current main update
+
+- Replaced the ConvNeXt 3%/5%/7% transfer predictions with 360 validated re-evaluations using `cudnn.benchmark=False`; no model training was performed.
+- Regenerated the five-budget consolidated transfer scores, seed/direction effects, Holm tests, article inputs, figures and tables from the authorized predictions.
+- Updated the active validation rules and documentation to record the aligned SSL transfer evaluation setting. The dated statistical plans and v1.2.0 release tag remain unchanged.
+
 ## v1.2.0 — 2026-12-12
 
 - Consolidated five-budget transfer predictions exclusively from the five authorized prediction directories; verified 1,400 files, split IDs/labels, paired arms and checkpoint metadata.

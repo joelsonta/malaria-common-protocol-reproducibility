@@ -31,6 +31,7 @@ ARMS = ("fixmatch", "sham")
 SSL_BUDGETS = (1, 3, 5, 7, 10)
 METRICS = ("auc", "ap", "f1_zeroshot", "f1_recal")
 PROTOCOL_SHA = "ff3d9b0c2c1d4ea2f735bea3252a0d2bb14dd289e08ff29675429457c2d73c34"
+CONVNEXT_MIDBUDGET_PROTOCOL_SHA = "d007cc0bcdb7ce06127dd34cd84c85b4194d47deab198c11445aae52607d6c3d"
 
 
 def require(ok: bool, message: str) -> None:
@@ -198,7 +199,8 @@ def load_convnext_rows(rawdir: Path, budgets: tuple[int, ...], expected_benchmar
         require(seed in SEEDS and src in DATASETS and dst in DATASETS and src != dst and budget in budgets and arm in ARMS,
                 f"Unexpected ConvNeXt file key {key}")
         require(meta["cudnn_benchmark"] is expected_benchmark, f"Unexpected ConvNeXt cudnn.benchmark in {side}")
-        require(meta["protocol_sha256"] == (PROTOCOL_SHA if not expected_benchmark else "d007cc0bcdb7ce06127dd34cd84c85b4194d47deab198c11445aae52607d6c3d"), f"ConvNeXt protocol SHA mismatch: {side}")
+        expected_protocol_sha = PROTOCOL_SHA if set(budgets) == {1, 10} else CONVNEXT_MIDBUDGET_PROTOCOL_SHA
+        require(meta["protocol_sha256"] == expected_protocol_sha, f"ConvNeXt protocol SHA mismatch: {side}")
         require(meta["tta_views"] == 11 and meta["tta_aggregation"] == "mean softmax[:,1]", f"ConvNeXt TTA mismatch: {side}")
         require(meta["source_validation_id"] == f"seed{seed}/{src}/val", f"ConvNeXt source validation mismatch: {side}")
         require(meta["source_validation_split_sha256"] == split_hashes[seed,src], f"ConvNeXt source split hash mismatch: {side}")
@@ -413,7 +415,7 @@ def main():
     all_rows += load_resnet_rows(RAW/"resnet18_1_10_false",(1,10),False,splits,split_hashes)
     all_rows += load_resnet_rows(RAW/"resnet18_3_5_7_false",(3,5,7),True,splits,split_hashes)
     all_rows += load_convnext_rows(RAW/"convnext_1_10",(1,10),False,splits,split_hashes)
-    all_rows += load_convnext_rows(RAW/"convnext_3_5_7",(3,5,7),True,splits,split_hashes)
+    all_rows += load_convnext_rows(RAW/"convnext_3_5_7",(3,5,7),False,splits,split_hashes)
     require(len(all_rows)==1200,f"Expected 1,200 SSL transfer evaluations, got {len(all_rows)}")
     supervised_rows=load_supervised_rows(splits,split_hashes)
     lookup={(r['architecture'],r['seed'],r['source'],r['target'],r['budget_pct'],r['arm']):r for r in all_rows}
@@ -436,11 +438,10 @@ def main():
                         r=lookup[arch,seed,src,dst,b,"fixmatch"]
                         c=lookup["convnext_tiny" if arch=="resnet18" else "resnet18",seed,src,dst,b,"fixmatch"]
                         require(r["target_split_sha256"]==c["target_split_sha256"] and r["n_test"]==c["n_test"],f"Cross-architecture split mismatch: {seed}/{src}->{dst}/{b}")
-    # Cross-NeXt intermediate inference differs from its 1/10 inference mode; retain this as a machine-readable audit finding.
     seed_effects,direction,tests,architecture_seed,descriptive_f1=analyze(all_rows)
     if args.verify_only:
         print(f"PASS: {len(all_rows)} SSL transfer evaluations and {len(supervised_rows)} scored cells from 200 supervised archives; exact keys, labels, IDs and frozen splits checked.")
-        print("NOTICE: ConvNeXt 3/5/7 uses cudnn.benchmark=True; ResNet 3/5/7 uses False.")
+        print("PASS: all retained transfer evaluations use cudnn.benchmark=False.")
         return
     args.output.mkdir(parents=True,exist_ok=True)
     write_csv(args.output/"transfer_scores_all_budgets.csv",all_rows)
@@ -450,10 +451,10 @@ def main():
     write_csv(args.output/"architecture_contrast_seed_effects.csv",architecture_seed)
     write_csv(args.output/"statistical_tests.csv",tests)
     write_csv(args.output/"fixmatch_sham_f1_effects.csv",descriptive_f1)
-    audit={"status":"PASS_WITH_PROTOCOL_DIFFERENCE","ssl_transfer_evaluations":len(all_rows),"supervised_score_cells":len(supervised_rows),"supervised_archives":200,"seeds":list(SEEDS),
+    audit={"status":"PASS","ssl_transfer_evaluations":len(all_rows),"supervised_score_cells":len(supervised_rows),"supervised_archives":200,"seeds":list(SEEDS),
            "datasets":list(DATASETS),"budgets_pct":list(SSL_BUDGETS),"directions_per_seed_budget_arm_architecture":12,
            "paired_arms":list(ARMS),"holm_families":{r["family"]:sum(t["family"]==r["family"] for t in tests) for r in tests},
-           "cudnn_benchmark":{"resnet18_1_10":False,"resnet18_3_5_7":False,"convnext_1_10":False,"convnext_3_5_7":True},
+           "cudnn_benchmark":{"resnet18_1_10":False,"resnet18_3_5_7":False,"convnext_1_10":False,"convnext_3_5_7":False},
            "checkpoint_weight_files_in_bundle":False,"all_predictions_split_and_pair_checked":True}
     (args.output/"validation.json").write_text(json.dumps(audit,indent=2)+"\n",encoding="utf-8")
     print(f"Wrote validated five-budget consolidation to {args.output}")

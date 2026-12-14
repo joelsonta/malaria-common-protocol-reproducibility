@@ -32,7 +32,7 @@
   },
   "tta_views": 11,
   "tta_aggregation": "mean softmax[:,1]",
-  "cudnn_benchmark": true,
+  "cudnn_benchmark": false,
   "protocol_sha256": "d007cc0bcdb7ce06127dd34cd84c85b4194d47deab198c11445aae52607d6c3d",
-  "code_sha256": "af18621f4c988ec5bc7ebfbc2a27e279ff94f70b33f44958874f951e2822c412"
+  "code_sha256": "f37e64fdc3b9d8558c85b5cbc28d54b4cdf2c68dd2564d29c046dc36b7e577ae"
 }

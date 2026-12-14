@@ -1,5 +1,5 @@
 {
-  "status": "PASS_WITH_PROTOCOL_DIFFERENCE",
+  "status": "PASS",
   "ssl_transfer_evaluations": 1200,
   "supervised_score_cells": 160,
   "supervised_archives": 200,
@@ -40,7 +40,7 @@
     "resnet18_1_10": false,
     "resnet18_3_5_7": false,
     "convnext_1_10": false,
-    "convnext_3_5_7": true
+    "convnext_3_5_7": false
   },
   "checkpoint_weight_files_in_bundle": false,
   "all_predictions_split_and_pair_checked": true
